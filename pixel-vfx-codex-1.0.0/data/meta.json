@@ -1584,5 +1584,44 @@
    "arcane"
   ],
   "color": "#e32222"
+ },
+ {
+  "n": 75,
+  "id": "rift-slash",
+  "zh": "Tajo Rift",
+  "en": "Rift Slash",
+  "color": "#729dff",
+  "category": "area",
+  "schools": [
+   "astral"
+  ],
+  "descEs": "Un solo tajo de rift: una grieta de luz azul-blanca que cruza al objetivo y deja unas esquirlas de cristal que saltan y se dispersan.",
+  "descEn": "A single rift slash: a blue-white cut tears across the target and leaves a few glass shards that pop and scatter."
+ },
+ {
+  "n": 76,
+  "id": "blade-tornado",
+  "zh": "Tornado de Filos",
+  "en": "Blade Tornado",
+  "color": "#5fa8f0",
+  "category": "projectile",
+  "schools": [
+   "wind"
+  ],
+  "descEs": "Un tornado azul de viento y filos que avanza como proyectil: el embudo gira sobre sí mismo mientras arcos de hoja brillantes lo orbitan y un remolino de viento barre el suelo.",
+  "descEn": "A blue tornado of wind and blades that travels forward as a projectile: the funnel spins while bright blade arcs orbit it and a wind swirl sweeps the ground."
+ },
+ {
+  "n": 77,
+  "id": "last-breath",
+  "zh": "Último Suspiro",
+  "en": "Last Breath",
+  "color": "#729dff",
+  "category": "area",
+  "schools": [
+   "astral"
+  ],
+  "descEs": "La definitiva del espadachín: ráfagas de tajos que cruzan al enemigo desde todos lados mientras un remolino lo sostiene en el aire, y un corte vertical gigante que estalla al caer.",
+  "descEn": "The swordsman ultimate: dashes and rift cuts flurry across the enemy from every side while a whirlwind holds it up, finished by a huge vertical cut that bursts on the ground."
  }
 ]

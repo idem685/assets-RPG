@@ -1731,5 +1731,67 @@ window.PXFX_ES = {
    "debris": "escombros",
    "sparks": "chispas"
   }
+ },
+ "rift-slash": {
+  "desc": "Un solo tajo de rift: una grieta de luz azul-blanca que cruza al objetivo y deja unas esquirlas de cristal que saltan y se dispersan.",
+  "timeline": [
+   "presagio: una línea guía finísima parpadea donde va a caer el tajo, cada vez más rápido",
+   "tajo: un corte se dibuja de punta a punta en 1–2 cuadros (ease-out-expo), lo más grueso y blanco durante los primeros 0.08 s y después se afina hasta ser una aguja",
+   "rotura: 3 esquirlas triangulares de cristal espacial se abren a lo largo del corte (con un pequeño rebote) con bordes encendidos y flotan un momento; desde 0.34 s salen despedidas, giran, caen por gravedad y se encogen hasta desaparecer",
+   "cierre: el corte se afina y se desvanece en 0.3 s, del centro salen chispas y el suelo se ilumina un instante",
+   "vacío (esperando el próximo ataque básico)"
+  ],
+  "layers": [
+   "corte: núcleo blanco de 1 px con halo azul, perfil de aguja (grueso en el centro y fino en las puntas), 3.3 de largo por defecto y unos 31 grados de inclinación",
+   "destello: una estrella de cuatro puntas acompaña el frente del corte mientras se dibuja, y desde el centro salen 4 chispas frenadas por resistencia",
+   "cristal espacial: 3 triángulos de cristal azul oscuro con bordes encendidos a lo largo del corte, que se abren, flotan con un leve vaivén y salen despedidos desde 0.34 s girando y cayendo por gravedad",
+   "luz del suelo: el corte ilumina el piso al aparecer y se apaga en 0.25 s"
+  ],
+  "params": {
+   "length": "largo del tajo",
+   "shards": "esquirlas de cristal",
+   "shatter": "distancia de dispersión"
+  }
+ },
+ "blade-tornado": {
+  "desc": "Un tornado azul de viento y filos que avanza como proyectil: el embudo gira sobre sí mismo mientras arcos de hoja brillantes lo orbitan y un remolino de viento barre el suelo.",
+  "timeline": [
+   "arranque: un anillo de viento destella en el piso, el embudo se despliega de abajo hacia arriba (con un pequeño rebote) y empieza a girar, levantando polvo en la base",
+   "avance: el embudo gira a toda velocidad mientras recorre todo el trayecto (−2 → +2) meciéndose un poco; bandas de viento en media luna suben en espiral por el embudo, 3 arcos de hoja en media luna lo orbitan a distintas alturas, las chispas son arrastradas hacia arriba y el polvo queda atrás",
+   "disipación: al llegar al final las hojas salen despedidas por la tangente, el embudo se ensancha, se aclara y se desvanece hacia arriba, un anillo de viento estalla en el piso y el polvo y las chispas se dispersan"
+  ],
+  "layers": [
+   "embudo: torbellino cónico (radio base 0.32, parte superior 0.98, alto 2.55, la punta se inclina un poco hacia atrás); 6 bandas de viento en media luna suben en espiral por el cono, afinadas en las puntas, más brillantes en el borde y más oscuras del lado lejano",
+   "arcos de hoja: 3 arcos de tajo en media luna (el radio sigue al embudo + 0.3, unos 130° de largo, 0.15 de grosor, borde blanco incandescente) que orbitan el embudo a toda velocidad a distintas alturas, cada uno con una estrella de cuatro puntas en la punta delantera",
+   "núcleo: 3 líneas helicoidales finas que giran al revés y un brillo azul a lo largo del eje le dan profundidad al embudo",
+   "piso y polvo: un sello de remolino de viento de dos brazos que viaja con el tornado, un anillo de viento en la base, anillos que se expanden al arrancar y al disiparse, y nubes de polvo que quedan por el camino; 14 chispas suben en espiral"
+  ],
+  "params": {
+   "dist": "distancia de vuelo",
+   "blades": "arcos de hoja",
+   "bands": "bandas de viento",
+   "spin": "velocidad de giro"
+  }
+ },
+ "last-breath": {
+  "desc": "La definitiva del espadachín: ráfagas de tajos que cruzan al enemigo desde todos lados mientras un remolino lo sostiene en el aire, y un corte vertical gigante que estalla al caer.",
+  "timeline": [
+   "entrada: una estela horizontal se lanza desde la izquierda y dibuja un tajo rift ascendente que levanta al objetivo; a la vez empieza a formarse un remolino a su alrededor",
+   "ráfaga: 8 estelas van y vienen a toda velocidad cruzando al objetivo (a distintas alturas e inclinaciones); cada vez que una lo cruza, destella un tajo rift que queda un instante; el remolino gira cada vez más rápido y lo sostiene en el aire mientras chispas y polvo suben en espiral",
+   "concentración: el remolino se cierra y se aviva, y todos los tajos dan un último destello",
+   "remate: un tajo vertical enorme cae desde lo alto y atraviesa al objetivo; al tocar el suelo: destello blanco incandescente + estrella de 12 rayos, tres anillos de choque en el piso (blanco-azul, polvo, azul) y un anillo en el aire, polvo rodando, 12 esquirlas de cristal espacial y 18 chispas salen despedidas",
+   "cierre: los tajos se apagan, las esquirlas giran y caen por gravedad y el polvo se asienta"
+  ],
+  "layers": [
+   "tajos: los mismos tajos en aguja de Tajos que Rajan el Vacío (núcleo blanco de 1 px con halo azul) que quedan un instante y se afinan hasta desaparecer",
+   "estelas: bandas de luz horizontales que van y vienen (cabeza brillante, cola tenue, núcleo blanco fino y dos líneas paralelas) con una pequeña estrella de cuatro puntas en la punta",
+   "remolino: 4 bandas de viento en media luna que suben en espiral alrededor del objetivo (radio base 0.34, parte superior 0.76, alto 2.25; se cierra a ~0.5 y acelera antes del remate), anillo en la base, un halo punteado, brillo en el eje y chispas y polvo en espiral ascendente",
+   "remate: un tajo vertical gigante de 3.6 (cae a los 2.12 s) seguido de un destello, una estrella de 12 rayos, tres anillos de choque en el piso con un anillo en el aire, polvo, esquirlas de cristal espacial y chispas"
+  ],
+  "params": {
+   "cuts": "tajos de la ráfaga",
+   "shards": "esquirlas de cristal",
+   "sparks": "chispas"
+  }
  }
 };

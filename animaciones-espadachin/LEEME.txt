@@ -1,0 +1,16 @@
+Animaciones de las habilidades del Espadachin - exportadas del Pixel VFX Codex
+= Formato: 2.5D (camara del juego), 160x100 por cuadro, 20 fps, fondo transparente, sin props ni isla.
+= Cada PNG es una hoja de cuadros: se lee de izquierda a derecha y de arriba abajo (cols x rows del manifest).
+= originX / originY: pixel de la hoja que corresponde al punto de origen del efecto.
+= Duracion y cuadros ya incluyen la capa de "sensacion de impacto" (hit-stop, ritmo, destello); sin sacudida de camara.
+= El efecto NO dibuja al personaje ni la espada equipada: es solo el efecto; la espada equipada la dibuja el juego, asi que sirve para cualquier item de espada.
+= Tajo Rift (rift-slash): tajo unico centrado en el objetivo, sin direccion fija; el corte aparece en el cuadro 3 y dura ~0.7s.
+= Tornado de Filos (blade-tornado): el origen es el punto MEDIO del recorrido; el tornado avanza de x=-2 a x=+2 en la direccion +x (rotar hacia donde se lanza). Arranca en el cuadro 7 (0.30s) y se disipa desde el cuadro 30 (1.45s).
+= Rift-Shattering Slashes (dimensional-rend): los 12 tajos rodean al objetivo; primer tajo en el cuadro 4 (0.15s), tajo final en X en el cuadro 11 (0.50s) y liberacion/estallido en el cuadro 20 (0.95s).
+= Ultimo Suspiro (last-breath): el origen es el punto del SUELO donde esta el enemigo. La rafaga de estelas y tajos va del cuadro 5 al 34; el tajo vertical cae en el cuadro 42 (2.05s) y el estallido en el cuadro 43 (2.10s), con ~0.19s de hit-stop.
+= Regenerar: node tools/export-game.mjs <ids> --out ../animaciones-espadachin (en pixel-vfx-codex-1.0.0).
+
+ESPADACHIN basico  rift-slash           Tajo Rift                 18 cuadros 8x3  0.90s  origen 80,70
+ESPADACHIN Q       blade-tornado        Tornado de Filos          40 cuadros 8x5  1.98s  origen 80,71.2
+ESPADACHIN E       dimensional-rend     Rift-Shattering Slashes   39 cuadros 8x5  1.95s  origen 80,69.8
+ESPADACHIN R       last-breath          Último Suspiro            66 cuadros 8x9  3.31s  origen 80,71.6

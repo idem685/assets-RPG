@@ -1,14 +1,14 @@
 // 裂空碎斬 / Rift-Shattering Slashes — pixel version of 00GameDevs "dimensional-rend" (MIT)
 PXFX.define({
   id: 'dimensional-rend',
-  loop: 3.4,
+  loop: 2.2,
   // first cut, the cross-shaped finishing cut, then the release that stretches the cuts and throws the shards
   beats: [{ t: .2, kind: 'hit', power: 1 }, { t: .56, kind: 'hit', power: .8 }, { t: 1, kind: 'burst', power: .7 }],
   view: { r: 2.6, h: 2.4 },
   stage: { ground: 'slate', tiles: true },
   palette: {
     cut: ['#3f4fb0', '#5a74e0', '#729dff', '#a8c6ff', '#dceaff', '#ffffff'],
-    glass: ['#1c2140', '#2a3160', '#3d4884', '#5866aa', '#7e8ccc'],
+    glass: ['#262c55', '#3a4580', '#5563a8', '#7e8ccc', '#b4c2f0'],
     stone: ['#4e4a5c', '#666174', '#7f7a8b', '#9993a2', '#b3adb8'],
   },
   timeline: [
@@ -16,7 +16,7 @@ PXFX.define({
     { t: [.2, .56], zh: '連斬：12 道斬痕依序出現，每道在 1–2 幀內由一端劃到另一端（ease-out-expo），出現首 0.1 秒最粗最白再收成細針；最後一道與第一道交叉成 X 字收招', en: 'slashes: 12 cuts appear one after another, each drawn end to end within 1–2 frames (ease-out-expo), thickest and whitest for the first 0.1 s, then thinning to a needle; the last cut crosses the first in an X as the finisher' },
     { t: [.25, .7], zh: '碎空：7 塊三角形空間碎片依次彈開（略為超出再回彈），把後面的景物錯開，碎片內偏暗偏藍，邊緣一像素亮線', en: 'shatter: 7 triangular panels pop open one by one with a slight overshoot and offset the scenery behind them like broken glass, darker and bluer inside with a 1 px bright edge' },
     { t: [1, 1.45], zh: '釋放：斬痕一下亮起並急速向兩端延長 1.5 倍，同時變細，0.45 秒內收縮消失', en: 'release: the cuts flare, shoot out to 1.5x length towards both ends while thinning, and collapse within 0.45 s' },
-    { t: [1, 2.6], zh: '回復：錯位先慢後快地回正，最後輕微反彈一下；8 片三角碎片向外彈出、旋轉減速、受重力落下並縮小消失', en: 'recover: the offsets return slowly, then snap back with a small rebound; 8 triangular shards pop outwards, spin down with drag, fall under gravity and shrink away' },
+    { t: [1, 2.15], zh: '回復：錯位先慢後快地回正，最後輕微反彈一下；8 片三角碎片向外彈出、旋轉減速、受重力落下並縮小消失', en: 'recover: the offsets return slowly, then snap back with a small rebound; 8 triangular shards pop outwards, spin down with drag, fall under gravity and shrink away' },
   ],
   layers: [
     { zh: '斬痕：白色 1 像素芯線＋藍色光暈，針形（中間粗兩端尖），長 2.2–3.8；剛出現時寬 2.4 倍', en: 'cuts: 1 px white core with a blue halo, needle profile (thick middle, sharp ends), length 2.2–3.8; 2.4x wider on the first frames' },
@@ -126,8 +126,10 @@ PXFX.define({
     }
   },
   pt(k, q) { return [k.c[0] + k.d[0] * q * k.L * .5, k.c[1] + k.d[1] * q * k.L * .5, k.c[2] + k.d[2] * q * k.L * .5]; },
-  // n triangular windows; each samples the scene shifted along a cut and darkened, with a lit edge
+  // n triangular windows; each samples the scene shifted along a cut and darkened, with a lit edge.
+  // Game export (transparent, no scenery to sample): the windows become see-through glass shards instead.
   panels(p, n, t, spread) {
+    if (p.v.transparent) return this.glass(p, n, t);
     const tris = [], mag = Math.abs(spread), tint = Math.min(1, mag * 3);
     for (let i = 0; i < n; i++) {
       const k = this.cutGeo(p, (i * 5 + 1) % 12), at = .25 + .3 * (n > 1 ? i / (n - 1) : 0);
@@ -177,5 +179,39 @@ PXFX.define({
         }
       }
     });
+  },
+  // transparent export: glass shards pop open on each cut, hold while the cuts flare, then shatter and fall at the release
+  glass(p, n, t) {
+    const CU = this.palette.cut, GL = this.palette.glass;
+    for (let i = 0; i < n; i++) {
+      const k = this.cutGeo(p, (i * 5 + 1) % 12), at = .25 + .3 * (n > 1 ? i / (n - 1) : 0);
+      if (t < at) continue;
+      const open = p.easeOutBack(p.ph(t, at, at + .1), 2.4);
+      const len = (.8 + p.r(i, 24) * .7) * open, hgt = .35 + p.r(i, 25) * .45, skew = p.lerp(-.65, 1.2, p.r(i, 26)) * .5;
+      if (len < .02) continue;
+      // local frame: u along the cut, w sideways in the plane of the cut and the vertical
+      const d = k.d, sx = d[1], sy = -d[0], sl = Math.hypot(sx, sy) || 1, nx = sx / sl, ny = sy / sl;
+      const e = [d[1] * 0 - d[2] * ny, d[2] * nx - d[0] * 0, d[0] * ny - d[1] * nx];
+      let c = [(p.r(i, 21) - .5) * 2.4, (p.r(i, 22) - .5) * 1.8, .35 + p.r(i, 23) * 1.1 + .03 * Math.sin(t * 9 + i)];
+      let ang = 0, sc = 1, al = 1;
+      const T = t - (1 + p.r(i, 29) * .06);   // release is at t = 1 (REL in draw)
+      if (T > 0) {
+        const life = .95 + p.r(i, 30) * .35;
+        if (T >= life) continue;
+        const da = p.r(i, 31) * p.TAU, out = p.drag(1.5 + p.r(i, 32) * 1.3, 3.2, T);
+        c = [c[0] + Math.cos(da) * out, c[1] + Math.sin(da) * out, c[2] + p.drag(1.6, 3.6, T) - 1.7 * T * T - .03 * Math.sin(t * 9 + i)];
+        if (c[2] < .06) continue;
+        ang = p.drag(10 + p.r(i, 33) * 10, 1.8, T) + i * 1.7;
+        sc = 1 - p.easeInCubic(p.ph(T, life - .3, life));
+        al = Math.min(1, (life - T) / .2);
+      }
+      const cs = Math.cos(ang), sn = Math.sin(ang), L = len * sc, H = hgt * sc;
+      const V = (u, w) => { const u2 = (u * cs - w * sn) * L, w2 = (u * sn + w * cs) * H; return [c[0] + d[0] * u2 + e[0] * w2, c[1] + d[1] * u2 + e[1] * w2, c[2] + d[2] * u2 + e[2] * w2]; };
+      const A = V(-1, 0), B = V(1, 0), C = V(skew, 1);
+      const lit = Math.min(1, open * 1.5) * al;
+      p.tri(A, B, C, GL, { alpha: al, lit: .22 });
+      p.line(A, B, .024, CU, .78 * lit, { w1: .024, i1: .78 * lit });
+      p.line(B, C, .024, CU, .62 * lit, { w1: .024, i1: .62 * lit });
+    }
   },
 });
