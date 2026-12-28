@@ -1,0 +1,19 @@
+Animaciones de las habilidades del Mago - exportadas del Pixel VFX Codex
+= Formato: 2.5D (camara del juego), 160x100 por cuadro, 20 fps, fondo transparente, sin props ni isla.
+= Cada PNG es una hoja de cuadros: se lee de izquierda a derecha y de arriba abajo (cols x rows del manifest).
+= originX / originY: pixel de la hoja que corresponde al punto de origen del efecto (donde se para el lanzador).
+= Duracion y cuadros ya incluyen la capa de "sensacion de impacto" (hit-stop, ritmo, destello); sin sacudida de camara.
+= Regenerar: node tools/export-game.mjs <ids> (en pixel-vfx-codex-1.0.0).
+
+FUEGO  basico  fireball             Blazing Fireball            57 cuadros 8x8  2.86s  origen 80,67.9
+FUEGO  Q       fire-explosion       White-Hot Fireburst         54 cuadros 8x7  2.68s  origen 80,71.4
+FUEGO  E       fire-vortex          Flame-Swept Vortex          98 cuadros 8x13  4.89s  origen 80,74.5
+FUEGO  R       starblade-cataclysm  Starblade Cataclysm        131 cuadros 8x17  6.54s  origen 80,70
+HIELO  basico  ice-shard            Frostcrystal Dart           57 cuadros 8x8  2.86s  origen 80,67.9
+HIELO  Q       ice-shatter          Shattering Frostburst       51 cuadros 8x7  2.54s  origen 80,70.7
+HIELO  E       frost-wheel          Crystal-Toothed Ice Wheel   57 cuadros 8x8  2.87s  origen 80,67.9
+HIELO  R       frost-lance-rain     Falling Frost Spear Array   43 cuadros 8x6  2.15s  origen 80,72.1
+TIERRA basico  stone-lance          Lanza de Piedra             57 cuadros 8x8  2.86s  origen 80,67.9
+TIERRA Q       stone-throw          Roca Arrancada              50 cuadros 8x7  2.49s  origen 80,70.1
+TIERRA E       sand-spikes          Erizo de Arena              56 cuadros 8x7  2.78s  origen 80,69.8
+TIERRA R       earthquake           Terremoto                   87 cuadros 8x11  4.36s  origen 80,71.1

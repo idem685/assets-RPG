@@ -158,7 +158,7 @@
     /* Tabs */
     .tabs {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 0.5rem;
     }
 
@@ -525,6 +525,10 @@
         Íconos de Inventario
         <span class="sub">UI / Items</span>
       </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="ui">
+        UI / Menús
+        <span class="sub">9-Slice Kit</span>
+      </button>
     </nav>
 
     <!-- Main Builder Panel -->
@@ -608,16 +612,16 @@
   <script>
     const TAB_CONFIG = {
       characters: {
-        label: "Raza, especie o concepto",
-        defaultText: "a wolf-man villager with grey fur, pointed ears, and a bushy tail",
-        tip: "Tip: Adjunta siempre Base_Male_001.png o el Lizardman al pegar este prompt.",
+        label: "Raza o especie (cuerpo base sin ropa)",
+        defaultText: "a wolf-man with grey fur, pointed ears, and a bushy tail",
+        tip: "Tip: Genera solo el cuerpo base (paper-doll) sin ropa ni armas para poder equiparle armaduras encima.",
         chips: [
-          { label: "Hombre lobo", value: "a wolf-man villager with grey fur, pointed ears, and a bushy tail" },
-          { label: "Esqueleto arquero", value: "a cute chibi skeleton archer with a tattered hood and a wooden bow" },
-          { label: "Elfo", value: "a forest elf wearing a green tunic and carrying a small satchel" },
-          { label: "Golem de musgo", value: "a small mossy stone golem with glowing amber eyes" },
-          { label: "Mago slime", value: "a translucent blue slime mage wearing a tiny pointed wizard hat" },
-          { label: "Mercader goblin", value: "a friendly goblin merchant with a leather backpack and warm vest" }
+          { label: "Hombre lobo", value: "a wolf-man with grey fur, pointed ears, and a bushy tail" },
+          { label: "Goblin", value: "a small green goblin with long pointed ears and warm amber eyes" },
+          { label: "Lizardman", value: "a lizardman with green scales, a small snout, and a thick tail" },
+          { label: "Elfo", value: "a forest elf with fair skin, long pointed ears, and simple hair" },
+          { label: "Orco", value: "a sturdy orc with olive-green skin, small tusks, and broad shoulders" },
+          { label: "Esqueleto", value: "a cute chibi skeleton with ivory bones and hollow dark eye sockets" }
         ]
       },
       tilesets: {
@@ -652,6 +656,17 @@
           { label: "Comida y materiales", value: "RPG food and crafting materials (bread, cheese, herbs, ore, gems, wood)" },
           { label: "Armaduras y anillos", value: "RPG equipment (leather boots, iron helmet, cape, gold ring, amulet)" }
         ]
+      },
+      ui: {
+        label: "Estilo o material de la interfaz (sin texto)",
+        defaultText: "wood and parchment style (warm brown wood frames, cream parchment panels)",
+        tip: "Tip: Importa los marcos en Roblox Studio con ScaleType = Slice (9-Slice) y agrega todo el texto con TextLabel/TextButton.",
+        chips: [
+          { label: "Madera y pergamino", value: "wood and parchment style (warm brown wood frames, cream parchment panels)" },
+          { label: "Piedra y bronce", value: "carved stone and aged bronze fantasy RPG interface style" },
+          { label: "Oscuro / Mazmorra", value: "dark iron and deep slate RPG interface style with warm gold rivets" },
+          { label: "Mágico / Élfico", value: "carved pale wood and emerald trim fantasy RPG interface style" }
+        ]
       }
     };
 
@@ -661,7 +676,8 @@
         characters: TAB_CONFIG.characters.defaultText,
         tilesets: TAB_CONFIG.tilesets.defaultText,
         props: TAB_CONFIG.props.defaultText,
-        icons: TAB_CONFIG.icons.defaultText
+        icons: TAB_CONFIG.icons.defaultText,
+        ui: TAB_CONFIG.ui.defaultText
       },
       useRef: true,
       forcePngChroma: true,
@@ -713,7 +729,7 @@
           ? "identical canvas size and aspect ratio as the reference image,"
           : "clean balanced grid aspect ratio,";
         const neg = getNegativeClause("no extra characters, no cropped heads or feet, no reference poses in the corners.");
-        return `${intro} Create a seamless 4-direction walk cycle sprite sheet of a new character: ${concept}. Keep creative freedom on its colors, anatomy, ears, tail, clothing, and distinctive features so it looks unique. Exact grid structure: 4 rows by 4 columns (16 frames total), equal cell spacing, ${refGrid} feet aligned on the exact same baseline inside each row, consistent headroom. Row 1: facing down (front walk cycle). Row 2: facing left (left walk cycle). Row 3: facing right (right walk cycle). Row 4: facing up (back walk cycle). Art style (identical for every character in this game): retro 16-bit top-down 3/4 RPG pixel art, crisp square pixels, dark brown sepia outlines (no pure black #000000), oval dark brown ground shadows, warm medium-saturation palette with 2-3 shading tones per material.${tBlock} ${neg}`;
+        return `${intro} Create a seamless 4-direction walk cycle sprite sheet of a new character BASE BODY (unclothed paper-doll mannequin): ${concept}. Keep creative freedom on its skin/fur/scales colors, head shape, ears, horns, tail, and distinctive racial features so it looks unique. IMPORTANT: Render ONLY the bare, unarmored, unclothed base body suitable for layering equipment and armor on top later — NO clothes, NO armor, NO robes, NO tunics, NO shoes, NO hats, NO weapons, NO shields, NO bags, and NO accessories. Keep the torso and limbs clean, simple, and featureless (retro RPG base mannequin / paper-doll style). Exact grid structure: 4 rows by 4 columns (16 frames total), equal cell spacing, ${refGrid} feet aligned on the exact same baseline inside each row, consistent headroom. Row 1: facing down (front walk cycle). Row 2: facing left (left walk cycle). Row 3: facing right (right walk cycle). Row 4: facing up (back walk cycle). Art style (identical for every character in this game): retro 16-bit top-down 3/4 RPG pixel art, crisp square pixels, dark brown sepia outlines (no pure black #000000), oval dark brown ground shadows, warm medium-saturation palette with 2-3 shading tones per material.${tBlock} ${neg}`;
       }
 
       if (state.activeTab === "tilesets") {
@@ -724,20 +740,20 @@
         return `${intro} Theme/Biome: ${concept}. Include a neat grid of seamless modular ground tiles, path edges, corner transitions, and small surface details (grass tufts, pebbles, cracks). Flat top-down 3/4 RPG perspective, clean uniform grid spacing. Art style: retro 16-bit top-down 3/4 RPG pixel art, crisp square pixels, warm palette with 2-3 shading tones per material, no gradients.${tBlock} ${neg}`;
       }
 
-      if (state.activeTab === "props") {
+      if (state.activeTab === "icons") {
         const intro = ref
-          ? "Match the exact pixel size, warm color palette, dark brown sepia outlines (no pure black #000000), and oval dark brown ground shadows of the attached reference character sprite."
-          : "Create a retro 16-bit pixel art RPG prop sheet with consistent pixel size, warm medium-saturation color palette, dark brown sepia outlines (no pure black #000000), and oval dark brown ground shadows.";
-        const neg = getNegativeClause("no characters, no cropped objects.");
-        return `${intro} Theme/Set: ${concept}. Arrange 6 to 9 distinct, varied objects evenly spaced in a clean grid with top-down 3/4 RPG perspective and consistent scale. Art style: retro 16-bit top-down 3/4 RPG pixel art, crisp square pixels, dark brown sepia outlines (no pure black #000000), oval dark brown ground shadows, warm palette with 2-3 shading tones per material.${tBlock} ${neg}`;
+          ? "Match the exact pixel art style, dark brown sepia outlines (no pure black #000000), and warm vibrant palette of the attached reference character sprite."
+          : "Create a retro 16-bit pixel art RPG icon sheet with crisp square pixels, dark brown sepia outlines (no pure black #000000), and a warm vibrant color palette.";
+        const neg = getNegativeClause("no characters, no cropped icons.");
+        return `${intro} Category: ${concept}. Arrange distinct, clearly readable items evenly spaced in a clean grid, centered inside each cell with consistent padding and silhouette clarity. Art style: retro 16-bit pixel art, crisp square pixels, dark brown sepia outlines (no pure black #000000), warm palette with 2-3 shading tones per material.${tBlock} ${neg}`;
       }
 
-      // icons
+      // ui (9-slice kit)
       const intro = ref
-        ? "Match the exact pixel art style, dark brown sepia outlines (no pure black #000000), and warm vibrant palette of the attached reference character sprite."
-        : "Create a retro 16-bit pixel art RPG icon sheet with crisp square pixels, dark brown sepia outlines (no pure black #000000), and a warm vibrant color palette.";
-      const neg = getNegativeClause("no characters, no cropped icons.");
-      return `${intro} Category: ${concept}. Arrange distinct, clearly readable items evenly spaced in a clean grid, centered inside each cell with consistent padding and silhouette clarity. Art style: retro 16-bit pixel art, crisp square pixels, dark brown sepia outlines (no pure black #000000), warm palette with 2-3 shading tones per material.${tBlock} ${neg}`;
+        ? "Match the exact pixel density, warm color palette, dark brown sepia outlines (no pure black #000000), and 2-3 tone shading style of the attached reference sprite."
+        : "Create a retro 16-bit pixel art RPG UI kit sheet with consistent pixel density, warm medium-saturation color palette, dark brown sepia outlines (no pure black #000000), and 2-3 tone shading.";
+      const neg = getNegativeClause("no letters, no numbers, no borders around the sheet, no cropped UI elements.");
+      return `${intro} Theme/Material: ${concept}. Include neatly spaced, completely BLANK interface elements with NO TEXT inside them, ready for Roblox Studio UI assembly: 2 empty rectangular dialogue/menu frames suitable for 9-slice scaling, 3 empty button shapes (normal, highlighted, pressed states), 1 empty horizontal progress bar frame, and 6 small isolated UI icons (coin, heart, gear/settings, backpack, close X, sword). Flat front-facing 2D UI view. Art style: retro 16-bit RPG pixel art, crisp square pixels, dark brown sepia outlines (no pure black #000000), warm palette with 2-3 shading tones per material.${tBlock} ${neg}`;
     }
 
     function renderChips() {

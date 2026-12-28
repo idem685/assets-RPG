@@ -7,7 +7,7 @@
   const P = window.PXFX_PROMPT;
   const SIZE = P.SIZE;
   const CATS = { projectile: 'Proyectil', beam: 'Rayo', area: 'Área', burst: 'Estallido', vortex: 'Vórtice', smoke: 'Humo', shield: 'Escudo', buff: 'Mejora', portal: 'Portal', environment: 'Entorno', screen: 'Pantalla' };
-  const SCHOOLS = { fire: 'Fuego', ice: 'Hielo', storm: 'Tormenta', arcane: 'Arcano', light: 'Luz', dark: 'Oscuridad', shadow: 'Sombra', wind: 'Viento', sand: 'Arena', water: 'Agua', nature: 'Naturaleza', poison: 'Veneno', astral: 'Astral' };
+  const SCHOOLS = { fire: 'Fuego', ice: 'Hielo', storm: 'Tormenta', arcane: 'Arcano', light: 'Luz', dark: 'Oscuridad', shadow: 'Sombra', wind: 'Viento', sand: 'Arena', earth: 'Tierra', water: 'Agua', nature: 'Naturaleza', poison: 'Veneno', astral: 'Astral' };
   // Spanish texts per effect (descriptions, timeline, layers, slider labels): data/i18n-es.js
   const ES = window.PXFX_ES || {};
   const esOf = id => ES[id] || {};

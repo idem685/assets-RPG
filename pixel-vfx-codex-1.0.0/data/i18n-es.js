@@ -1552,5 +1552,98 @@ window.PXFX_ES = {
    "motes": "cantidad de motas",
    "sigil": "sigilo en el suelo (0/1)"
   }
+ },
+ "stone-throw": {
+  "desc": "El suelo se agrieta, una roca es arrancada de la tierra y sale despedida por los aires hasta estallar en escombros al impactar.",
+  "timeline": [
+   "el suelo se agrieta: una mancha oscura dentada con púas radiales se abre desde el centro, primero rápido y después lento, con el borde en un leve brillo ámbar; saltan polvo y piedritas",
+   "arranque: la grieta se abre de golpe hasta volverse un cráter (las placas rotas se levantan alrededor), una roca grande sale disparada con rebote y queda flotando encima; un anillo de polvo estalla y las piedritas vuelan en parábola y caen",
+   "carga: la roca flota sobre el cráter y se balancea, motas ámbar son absorbidas desde el agujero hacia ella, el borde del cráter y el brillo alrededor de la roca se intensifican; justo antes de lanzar, la roca retrocede",
+   "lanzamiento: la roca arranca con un impulso rápido y después acelera en arco hacia el objetivo, dejando nubes de polvo y granitos que caen detrás",
+   "impacto: destello con centelleo, dos anillos de choque en el suelo salen disparados, la roca estalla en escombros que rebotan con gravedad, nubes de polvo ruedan hacia afuera y en el punto de caída se marca el mismo cráter dentado",
+   "cierre: el polvo se asienta y el cráter del impacto y el agujero del origen se desvanecen juntos"
+  ],
+  "layers": [
+   "cráter (misma silueta en el origen y en el impacto): mancha oscura dentada con púas radiales (más oscura en el centro, más clara en el borde) más un reborde roto iluminado; en el origen se abre desde el centro en 0.4 s, se agranda de golpe al arrancar la roca y su borde brilla en ámbar mientras carga",
+   "placas: 7 placas de tierra inclinadas (rocas de pocos polígonos) alrededor del cráter de origen que saltan durante el arranque",
+   "roca: roca principal de pocos polígonos (radio 0.44 × tamaño de la roca) más 3 rocas chicas pegadas que la orbitan en vuelo; una sombra en el suelo que se achica al elevarse",
+   "polvo y partículas: un anillo de nubes de polvo y 10 piedritas en parábola al arrancar; 14 motas ámbar absorbidas del agujero hacia la roca mientras carga; nubes de polvo y 8 granitos que caen a lo largo del vuelo",
+   "impacto: destello y centelleo, dos anillos de choque en el suelo, escombros con gravedad y un rebote (24 por defecto), 8 nubes de polvo que se expanden y el cráter dentado en el punto de caída"
+  ],
+  "params": {
+   "rockSize": "tamaño de la roca",
+   "distance": "distancia del lanzamiento",
+   "debris": "cantidad de escombros",
+   "cracks": "cantidad de grietas"
+  }
+ },
+ "stone-lance": {
+  "desc": "Una lanza de roca dentada se forma en el aire y sale disparada en horizontal contra el objetivo, donde estalla en escombros y polvo.",
+  "timeline": [
+   "formación: la lanza de roca aparece de un punto con rebote (se pasa ~15% y vuelve), los bloques de la cola se acomodan uno a uno, el polvo y los granitos son absorbidos en espiral, el cuerpo retrocede 0.25 para tomar impulso y la punta destella en ámbar",
+   "lanzamiento: arranca con un impulso rápido y después acelera (ease-in) hacia el muñeco; cuanto más rápido va, más rápido gira y más larga es la estela de polvo, soltando motas de polvo y piedritas que caen",
+   "impacto: destello de polvo con centelleo blanco que se encoge en 0.16 s; un anillo de polvo que mira hacia el vuelo sale disparado (ease-out-expo); en el suelo se abren un anillo de polvo y uno fino ámbar",
+   "estallido: la lanza se rompe en 3 bloques grandes y 12 escombros chicos (frenan por resistencia, caen por gravedad, rebotan una vez, se deslizan, giran más lento y se encogen en 0.35 s) y 8 nubes de polvo ruedan hacia afuera",
+   "cierre: el polvo se asienta"
+  ],
+  "layers": [
+   "cuerpo: bipirámide de roca sólida de pocos polígonos (1.5 de largo, 0.52 de ancho, 5 caras, punta hacia +x, cola 0.58) más 2 bloques inclinados y 1 piedra chica en la cola para una silueta dentada en capas; rampa de roca marrón cálida de 6 escalones con bordes oscurecidos",
+   "punta: un centelleo ámbar de cuatro puntas con brazos de 2 px que sigue brillando en vuelo",
+   "estela: una línea de polvo a lo largo del recorrido que se afina y se apaga (se estira hasta 1.6 con la velocidad), 20 motas de polvo que se frenan y caen, y 6 piedritas que ruedan con gravedad",
+   "impacto: destello de polvo más centelleo blanco, un anillo de polvo que mira hacia el vuelo, un anillo de polvo en el suelo y otro fino ámbar, y 8 nubes de polvo que se expanden",
+   "escombros: 3 bloques grandes y 12 escombros chicos (ajustable) que ruedan con resistencia y gravedad, rebotan y se encogen; el impacto no deja marca en el suelo"
+  ],
+  "params": {
+   "size": "tamaño de la lanza",
+   "shards": "cantidad de escombros",
+   "spin": "velocidad de giro",
+   "dust": "cantidad de polvo"
+  }
+ },
+ "sand-spikes": {
+  "desc": "El lanzador queda envuelto en un círculo de arena que gira a su alrededor y luego estalla hacia afuera en pinchos de arena en todas las direcciones.",
+  "timeline": [
+   "se forma el círculo de arena: tres brazos de arena barren alrededor del centro a ras del suelo (más rápido por dentro), los granos se levantan y suben en espiral, y bajo los pies se asoma un leve brillo ámbar; cuanto más cerca del estallido, más rápido gira",
+   "estallido: 8 pinchos de arena compacta brotan del círculo en todas las direcciones a la vez (se pasan un poco y se acomodan, alternando largos y cortos), salen nubes de polvo en sus bases, se disparan granos hacia afuera, se abren un anillo de polvo y uno fino ámbar, y el centro destella con un centelleo",
+   "cerco: los pinchos quedan como una corona de espinas inclinadas hacia afuera que tiembla apenas y centellea en las puntas; el remolino sigue girando y los granos siguen subiendo; un pulso a los 1.4 s enciende los pinchos y el remolino y suelta otro anillo",
+   "repliegue: los pinchos se hunden de vuelta en el suelo acelerando hacia su base, y cada uno deja una pequeña nube de polvo al retirarse",
+   "cierre: el remolino se dispersa y desaparece, los granos que quedaban caen despacio y el suelo vuelve a quedar limpio"
+  ],
+  "layers": [
+   "remolino en el suelo: calcomanía anular de arena de radio 0.9 con tres brazos espirales que giran alrededor del centro (bordes interior y exterior suaves, con brillo de grano fino), que acelera mientras carga",
+   "arena levantada: 20 estelas cortas de arena orbitan por encima del anillo (más rápido por dentro) más 14 granos que suben en espiral, envolviendo al lanzador en un círculo de arena",
+   "pinchos: 8 bipirámides macizas de arenisca de pocos polígonos por defecto (4–5 caras, inclinadas hacia afuera y arriba desde su base, largas y cortas alternadas) que brotan con ease-out-back, tiemblan, centellean en la punta, brillan con el pulso y al final se hunden acelerando",
+   "estallido: destello de polvo y centelleo ámbar en el centro, un anillo de polvo y uno fino ámbar, una nube de polvo en la base de cada pincho, y 18 granos disparados hacia afuera que caen por gravedad",
+   "pulso y cierre: un anillo brillante y centelleos en las puntas de los pinchos en el pulso; una pequeña nube de polvo en cada base al replegarse; después caen despacio los granos que quedaban"
+  ],
+  "params": {
+   "spikes": "cantidad de pinchos",
+   "length": "largo de los pinchos",
+   "swirlR": "radio del círculo de arena",
+   "spin": "velocidad de giro"
+  }
+ },
+ "earthquake": {
+  "desc": "El suelo se agrieta y tiembla alrededor del enemigo; columnas de roca brotan en círculo, se lanzan contra él y el impacto hace erupcionar una gran torre de piedra entre anillos de choque, polvo y lluvia de escombros.",
+  "timeline": [
+   "la tierra tiembla: alrededor del enemigo se rasga un anillo de grietas dentadas más grande (radio 1.7 × tamaño) con fisuras radiales hacia afuera y hacia adentro, primero rápido y después lento; el anillo brilla en ámbar por dentro y no deja de vibrar, las piedritas saltan por todos lados, de las grietas no paran de subir nubes de polvo y la luz ámbar del suelo crece",
+   "brotan: una ringlera de columnas de roca afiladas, altas y bajas alternadas (columnas enormes mezcladas con pinchos cortos), brota de golpe alrededor del anillo, con polvo en las bases y un anillo de polvo más uno fino ámbar que salen disparados; las columnas tiemblan y el brillo ámbar de las grietas llega a su punto máximo",
+   "se lanzan: las columnas se desprenden del suelo una tras otra (impulso rápido y después aceleran), giran para apuntar al enemigo y salen disparadas hacia el centro dejando estelas de polvo y líneas de velocidad",
+   "golpe: gran destello central con centelleos, dos halos a media altura y cuatro anillos de choque en el suelo (polvo, ámbar, polvo, ámbar) que se abren en cadena; el polvo rueda hacia afuera y sube una columna de polvo; una torre de piedra gigante brota en el centro (se pasa y se acomoda) flanqueada por dos pinchos más chicos; 24 escombros rebotan con gravedad y después caen más rocas del cielo; en el centro queda marcado un cráter dentado más grande",
+   "cierre: la torre se hunde de vuelta con un poco de polvo, para la lluvia de rocas y se desvanecen en orden el cráter, el anillo de grietas, el polvo restante y los escombros"
+  ],
+  "layers": [
+   "grietas del suelo: anillo de grietas dentadas alrededor del enemigo (radio 1.7 × tamaño) más una fisura radial hacia afuera por cada columna de roca y fisuras cortas hacia adentro, como calcomanías oscuras que vibran a 30 Hz; el brillo ámbar por dentro del anillo llega al máximo cuando brotan las columnas y vuelve a destellar en el impacto",
+   "temblor: 14 piedritas saltan por todos lados, 6 grietas no paran de soltar polvo y la luz ámbar del suelo se intensifica",
+   "columnas: un anillo de 12 columnas de roca macizas de pocos polígonos (una enorme cada tres, las demás altas y bajas alternadas) que crecen desde su base temblando, se desprenden, giran hacia el enemigo, aceleran hacia el centro y arrastran estelas de polvo y líneas de velocidad",
+   "golpe: destello central doble con centelleos, dos halos a media altura, cuatro anillos de choque en el suelo (polvo y ámbar alternados), 14 nubes grandes de polvo que ruedan hacia afuera y una columna de polvo de 6 tramos que sube disparada",
+   "torre y escombros: una torre de piedra gigante en el centro (con dos pinchos menores a los lados) que brota con ease-out-back, se acomoda y al final se hunde acelerando; 24 escombros con gravedad y un rebote por defecto, más 10 rocas que caen del cielo con su nube de polvo al aterrizar; en el suelo queda un cráter dentado más grande"
+  ],
+  "params": {
+   "rocks": "cantidad de rocas",
+   "size": "tamaño",
+   "debris": "cantidad de escombros",
+   "rumble": "intensidad del temblor"
+  }
  }
 };
