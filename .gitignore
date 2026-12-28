@@ -1,0 +1,5 @@
+# installers / archives (the Intersect zip alone is 311 MB, over GitHub's 100 MB file limit)
+*.zip
+*.msi
+# Intersect binaries (the resources/ folder next to them is tracked)
+intersect/*.exe

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pixel VFX Codex · Catálogo de VFX pixel art</title>
+<meta name="description" content="65 efectos visuales de juegos en versión pixel art, con vista previa en vivo en 3D / 2.5D / 2D, parámetros ajustables, sensación de impacto y un prompt listo para copiar (Canvas, Three.js, Godot 4, Unity, IA de imágenes).">
+<meta property="og:title" content="Pixel VFX Codex · Catálogo de VFX pixel art">
+<meta property="og:description" content="65 efectos de juegos recreados en pixel art. Una definición, tres cámaras (3D / 2.5D / 2D). Ajusta cualquier efecto y copia un prompt para Godot, Unity, Three.js o Canvas. MIT.">
+<meta property="og:image" content="https://888wing.github.io/pixel-vfx-codex/docs/media/og.png">
+<meta property="og:url" content="https://888wing.github.io/pixel-vfx-codex/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>Pixel VFX Codex</h1>
+    <p>Catálogo de VFX pixel art · <span id="total">65</span> efectos · una sola definición, tres cámaras</p>
+  </div>
+  <div class="controls">
+    <div class="seg" id="modes" role="radiogroup" aria-label="Modo de render">
+      <button type="button" role="radio" data-mode="3d">3D</button>
+      <button type="button" role="radio" data-mode="25d">2.5D</button>
+      <button type="button" role="radio" data-mode="2d">2D</button>
+    </div>
+    <button type="button" class="link" id="night" aria-pressed="false">Noche</button>
+    <label class="field">Motor destino <select id="target"></select></label>
+    <div class="seg" id="langs" role="radiogroup" aria-label="Idioma del prompt">
+      <button type="button" role="radio" data-lang="es">ES</button>
+      <button type="button" role="radio" data-lang="en">EN</button>
+      <button type="button" role="radio" data-lang="zh">中</button>
+    </div>
+  </div>
+</header>
+
+<nav class="filters" aria-label="Filtros">
+  <div class="chips" id="cats"></div>
+  <div class="chips" id="schools"></div>
+  <div class="search"><input id="q" type="search" placeholder="Buscar: fuego, rayo, sigilo…" aria-label="Buscar efectos"><span id="count" aria-live="polite"></span></div>
+</nav>
+
+<main class="grid" id="grid"></main>
+
+<dialog id="detail" aria-labelledby="d-title">
+  <div class="d-head">
+    <h2 id="d-title"><span class="num" id="d-num"></span> <b id="d-zh"></b> <span class="en" id="d-en"></span></h2>
+    <div class="d-nav">
+      <button type="button" class="link" id="d-prev" aria-label="Anterior">←</button>
+      <button type="button" class="link" id="d-next" aria-label="Siguiente">→</button>
+      <button type="button" class="link" id="d-close">Cerrar</button>
+    </div>
+  </div>
+  <div class="d-body">
+    <section class="d-left">
+      <div class="d-bar">
+        <div class="seg" id="d-modes" role="radiogroup" aria-label="Modo de render">
+          <button type="button" role="radio" data-mode="3d">3D</button>
+          <button type="button" role="radio" data-mode="25d">2.5D</button>
+          <button type="button" role="radio" data-mode="2d">2D</button>
+        </div>
+        <span class="hint" id="d-hint"></span>
+      </div>
+      <div class="d-stage" id="d-stage"><canvas id="d-canvas" tabindex="0"></canvas></div>
+      <div class="d-play">
+        <button type="button" class="link" id="d-pp">Pausar</button>
+        <input type="range" id="d-scrub" min="0" max="1000" value="0" aria-label="Tiempo">
+        <span class="mono" id="d-time">0.00s</span>
+        <label class="field">Velocidad <select id="d-speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+      </div>
+      <div class="tune" id="d-tune" aria-label="Ajustes"></div>
+      <p class="desc" id="d-desc"></p>
+      <div class="palette" id="d-palette"></div>
+      <div class="d-export">
+        <b>Exportar hoja de sprites</b>
+        <label><input type="checkbox" id="x-clear" checked> Sin fondo ni props</label>
+        <label><input type="checkbox" id="x-shake"> Incluir sacudida</label>
+        <label class="field">Escala <select id="x-scale"><option>1</option><option selected>2</option><option>4</option></select>×</label>
+        <button type="button" class="btn" id="x-png">Descargar PNG</button>
+        <span class="hint" id="x-info"></span>
+      </div>
+    </section>
+    <section class="d-right">
+      <div class="d-bar">
+        <label class="field">Motor destino <select id="d-target"></select></label>
+        <div class="seg" id="d-langs" role="radiogroup" aria-label="Idioma del prompt">
+          <button type="button" role="radio" data-lang="es">ES</button>
+          <button type="button" role="radio" data-lang="en">EN</button>
+          <button type="button" role="radio" data-lang="zh">中</button>
+        </div>
+        <button type="button" class="btn primary" id="d-copy">Copiar prompt</button>
+      </div>
+      <textarea id="d-prompt" readonly spellcheck="false" aria-label="Contenido del prompt"></textarea>
+      <p class="credit" id="d-credit"></p>
+    </section>
+  </div>
+</dialog>
+
+<footer class="foot">
+  <p>Diseño de los efectos y código original: <a href="https://00gamedevs.com/zh-TW/" target="_blank" rel="noopener">00GameDevs</a> (MIT). Estilo de render pixel art y reglas: <a href="https://github.com/amirmushichge/pixel-plays" target="_blank" rel="noopener">pixel-plays</a> de AmirMushich (MIT). Los efectos en versión pixel y el renderizador de este sitio también están bajo licencia MIT.</p>
+  <p class="hint">Sitio puramente estático, sin paso de build ni dependencias externas; podés abrir index.html directamente. Código fuente: <a href="https://github.com/888wing/pixel-vfx-codex" target="_blank" rel="noopener">github.com/888wing/pixel-vfx-codex</a></p>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="engine/pxfx.js"></script>
+<script src="engine/prompt.js"></script>
+<script src="data/meta.js"></script>
+<script src="data/i18n-es.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
