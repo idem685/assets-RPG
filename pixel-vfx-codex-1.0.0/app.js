@@ -313,7 +313,7 @@
         g.append(row);
         continue;
       }
-      const dflt = k.key === 'dither' ? MODES[detail.mode].dither : k.def;
+      const dflt = k.key === 'dither' ? MODES[detail.mode].dither : (card.def.tune && card.def.tune[k.key] != null ? card.def.tune[k.key] : k.def);
       const val = tw.tune[k.key] != null ? tw.tune[k.key] : dflt;
       g.append(slider(k.es, val, k.min, k.max, k.step, num(k.step >= 1 ? 0 : 2), v => { tw.tune[k.key] = v; changed(!!k.timing); }, tw.tune[k.key] == null));
     }

@@ -197,11 +197,11 @@
   function palettes(def, hue) {
     return Object.entries(def.palette || {}).map(([name, r]) => `- ${name}: ${PXFX.shiftRamp(r, hue).join(' ')}`);
   }
-  const tv = (tw, key) => { const t = (tw && tw.tune) || {}; const d = TUNE.find(k => k.key === key); return t[key] != null ? t[key] : d.def; };
+  const tv = (tw, key, def) => { const t = (tw && tw.tune) || {}; const d = TUNE.find(k => k.key === key); const dd = def && def.tune && def.tune[key] != null ? def.tune[key] : d.def; return t[key] != null ? t[key] : dd; };
 
   function rhythm(def, mode, tw, L) {
     const zh = L === 'zh', es = L === 'es';
-    const D = PXFX.TUNE_DEFAULTS, t = (tw && tw.tune) || {};
+    const D = def.tune ? Object.assign({}, PXFX.TUNE_DEFAULTS, def.tune) : PXFX.TUNE_DEFAULTS, t = (tw && tw.tune) || {};
     const hs = t.hitstop != null ? t.hitstop : D.hitstop, sh = t.shake != null ? t.shake : D.shake;
     const fl = t.flash != null ? t.flash : D.flash, k = t.snap != null ? t.snap : D.snap, fps = FPS[mode];
     const beats = def.beats || [], kinds = new Set(beats.map(b => b.kind || 'hit'));
@@ -263,7 +263,7 @@
     const noteOf = k => (zh ? k.noteZh : es ? k.noteEs : k.noteEn);
     for (const k of TUNE) {
       if (k.timing || k.key === 'outline') continue;
-      const v = k.key === 'dither' ? (tw && tw.tune && tw.tune.dither != null ? tw.tune.dither : DITHER[mode]) : tv(tw, k.key);
+      const v = k.key === 'dither' ? (tw && tw.tune && tw.tune.dither != null ? tw.tune.dither : DITHER[mode]) : tv(tw, k.key, def);
       const note = noteOf(k);
       if (es) out.push(`- ${k.key} (${k.es}): ${fmtv(v)} (rango ${fmtv(k.min)}–${fmtv(k.max)})${note ? ' — ' + note : ''}`);
       else out.push(zh ? `- ${k.key}（${k.zh}）：${fmtv(v)}（範圍 ${fmtv(k.min)}–${fmtv(k.max)}）${note ? '— ' + note : ''}`
@@ -271,9 +271,9 @@
     }
     const bare = x => x.replace(/（[^）]*）|\s*\([^)]*\)/g, '');
     for (const k of TUNE.filter(x => x.timing)) {
-      const note = noteOf(k);
-      if (es) out.push(`- ${k.key} (${bare(k.es)}): ${fmtv(tv(tw, k.key))} (rango ${fmtv(k.min)}–${fmtv(k.max)})${note ? ' — ' + note : ''}`);
-      else out.push(zh ? `- ${k.key}（${bare(k.zh)}）：${fmtv(tv(tw, k.key))}（範圍 ${fmtv(k.min)}–${fmtv(k.max)}）${note ? '— ' + note : ''}` : `- ${k.key} (${bare(k.en)}): ${fmtv(tv(tw, k.key))} (range ${fmtv(k.min)}–${fmtv(k.max)})${note ? ' — ' + note : ''}`);
+      const note = noteOf(k), v = tv(tw, k.key, def);
+      if (es) out.push(`- ${k.key} (${bare(k.es)}): ${fmtv(v)} (rango ${fmtv(k.min)}–${fmtv(k.max)})${note ? ' — ' + note : ''}`);
+      else out.push(zh ? `- ${k.key}（${bare(k.zh)}）：${fmtv(v)}（範圍 ${fmtv(k.min)}–${fmtv(k.max)}）${note ? '— ' + note : ''}` : `- ${k.key} (${bare(k.en)}): ${fmtv(v)} (range ${fmtv(k.min)}–${fmtv(k.max)})${note ? ' — ' + note : ''}`);
     }
     const ol = tw && tw.tune && tw.tune.outline;
     if (ol != null) out.push(zh ? `- outline（描邊）：${ol ? '開' : '關'}` : es ? `- outline (contorno): ${ol ? 'activado' : 'desactivado'}` : `- outline: ${ol ? 'on' : 'off'}`);

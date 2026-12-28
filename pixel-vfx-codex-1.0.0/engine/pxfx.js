@@ -1022,10 +1022,12 @@
   };
   const TUNE_DEFAULTS = { hitstop: .1, shake: 2, flash: .7, snap: 2.2 };
   function timing(def, tune = E) {
-    const L = def.loop, k = tune.snap == null ? TUNE_DEFAULTS.snap : tune.snap;
-    const hold0 = tune.hitstop == null ? TUNE_DEFAULTS.hitstop : tune.hitstop;
-    const shake0 = tune.shake == null ? TUNE_DEFAULTS.shake : tune.shake;
-    const flash0 = tune.flash == null ? TUNE_DEFAULTS.flash : tune.flash;
+    // an effect can define its own default feel in def.tune (e.g. { hitstop: .2, flash: .6, snap: 1.7 })
+    const TD = def && def.tune ? Object.assign({}, TUNE_DEFAULTS, def.tune) : TUNE_DEFAULTS;
+    const L = def.loop, k = tune.snap == null ? TD.snap : tune.snap;
+    const hold0 = tune.hitstop == null ? TD.hitstop : tune.hitstop;
+    const shake0 = tune.shake == null ? TD.shake : tune.shake;
+    const flash0 = tune.flash == null ? TD.flash : tune.flash;
     const beats = (def.beats || []).filter(b => b.t >= 0 && b.t < L).slice().sort((a, b) => a.t - b.t);
     const segs = [], hits = [];
     let e = 0, d = 0;

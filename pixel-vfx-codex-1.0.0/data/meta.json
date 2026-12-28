@@ -1532,5 +1532,57 @@
    "earth"
   ],
   "color": "#d0a86c"
+ },
+ {
+  "n": 71,
+  "id": "sword-slash",
+  "zh": "Tajo",
+  "en": "Sword Slash",
+  "descZh": "Un tajo rápido de espada: un arco rojo que barre de un lado al otro y se desvanece.",
+  "descEn": "A quick sword slash: a red arc that sweeps across and fades away.",
+  "category": "area",
+  "schools": [
+   "arcane"
+  ],
+  "color": "#e32222"
+ },
+ {
+  "n": 72,
+  "id": "full-circle-slash",
+  "zh": "Tajo Circular",
+  "en": "Full-Circle Slash",
+  "descZh": "Un tajo rojo completo: un giro de 360° alrededor tuyo que dibuja un anillo rojo entero y se cierra de la cola a la punta.",
+  "descEn": "A complete red slash: a 360-degree spin around the caster that draws a whole red ring and closes from tail to tip.",
+  "category": "area",
+  "schools": [
+   "arcane"
+  ],
+  "color": "#e32222"
+ },
+ {
+  "n": 73,
+  "id": "charge-slash",
+  "zh": "Embestida",
+  "en": "Charging Slash",
+  "descZh": "Una embestida con la espada: el guerrero se lanza hacia adelante y una punta de espada roja (un cono de energía) cruza el suelo a toda velocidad hasta estallar en una estrella de luz al llegar.",
+  "descEn": "A sword lunge: the warrior dashes forward and a red sword-tip energy cone streaks across the ground, bursting into a starburst on arrival.",
+  "category": "area",
+  "schools": [
+   "arcane"
+  ],
+  "color": "#e32222"
+ },
+ {
+  "n": 74,
+  "id": "giant-sword",
+  "zh": "Espada Gigante",
+  "en": "Giant Sword",
+  "descZh": "Una espada gigante carmesí cae del cielo con la punta hacia abajo sobre el objetivo: el impacto agrieta el suelo, levanta anillos de choque, polvo y rocas, y la espada queda clavada vibrando con energía roja antes de elevarse y deshacerse en chispas.",
+  "descEn": "A giant crimson sword plummets point-first from the sky onto the target: the impact cracks the ground and sends shock rings, dust and rocks flying, and the blade stays planted pulsing with red energy before lifting off and dissolving into motes.",
+  "category": "area",
+  "schools": [
+   "arcane"
+  ],
+  "color": "#e32222"
  }
 ]

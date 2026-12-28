@@ -1108,19 +1108,17 @@ window.PXFX_ES = {
  "azure-sweep": {
   "desc": "Un tajo azul blanco barre casi un círculo completo, se detiene y luego se cierra de la cola a la punta.",
   "timeline": [
-   "preparación (ease-in-back): el espadachín apunta la hoja hacia atrás y luego la retira unos 10 % del arco; un destello de cuatro puntas aparece en la punta en el punto de máxima tensión",
+   "preparación (ease-in-back): el tajo retrocede un 10 % del arco; un destello de cuatro puntas aparece en el inicio del arco en el punto de máxima tensión",
    "barrido: la cabeza del tajo acelera; la mayor parte del arco aparece en los últimos ~0.1 s (2–3 fotogramas) y conecta a los 0.57 s alrededor del 90 % del arco",
    "contacto: hit-stop; el borde destella en blanco, la cara se ensancha, las motas salen despedidas por la tangente",
    "seguimiento: la cabeza cede durante el último 10 % del arco mientras el anillo se afina",
-   "cierre: la cola persigue a la cabeza con un ease-in, así el arco se encoge cada vez más rápido de la cola a la punta y se apaga",
-   "el espadachín vuelve a la pose inicial; las motas despedidas frenan (resistencia) y caen"
+   "cierre: la cola persigue a la cabeza con un ease-in, así el arco se encoge cada vez más rápido de la cola a la punta y se apaga; las motas despedidas frenan (resistencia) y caen"
   ],
   "layers": [
    "cara de la hoja: banda de arco horizontal a la altura de la cintura, radio exterior por defecto 1.5, ancho 0.55, arco de 300 grados, ambos extremos estrechados por un afinado sinusoidal; azul translúcido por dentro, más brillante hacia el borde",
    "borde: una línea blanca de 1–2 px en el borde exterior con un tenue halo azul por fuera; destella al contacto y se asienta en 0.15 s",
    "rayas: 3 líneas brillantes finas dentro de la cara que fluyen a lo largo del arco, cubriendo solo su tramo medio",
-   "cabeza: un destello de cuatro puntas en la punta delantera; al contacto unas 10 motas salen despedidas por la tangente, rápido y después lento (resistencia), cayendo por la gravedad con estelas cortas",
-   "espadachín: cuerpo como cápsula con una espada larga y fina que siempre apunta a la cabeza del tajo; la cabeza ilumina el suelo, con máximo al contacto"
+   "cabeza: un destello de cuatro puntas en la punta delantera; al contacto unas 10 motas salen despedidas por la tangente, rápido y después lento (resistencia), cayendo por la gravedad con estelas cortas; la cabeza ilumina el suelo, con máximo al contacto"
   ],
   "params": {
    "arc": "ángulo del arco (grados)",
@@ -1644,6 +1642,94 @@ window.PXFX_ES = {
    "size": "tamaño",
    "debris": "cantidad de escombros",
    "rumble": "intensidad del temblor"
+  }
+ },
+ "sword-slash": {
+  "desc": "Un tajo rápido de espada: un arco rojo que barre de un lado al otro y se desvanece.",
+  "timeline": [
+   "barrido: la punta del tajo recorre todo el arco en unos 0.15 s (más rápido en el medio) y forma un arco rojo pequeño y limpio",
+   "contacto: el borde exterior destella en blanco, la cara se ensancha un poco, el centelleo de la punta crece y en el suelo florece un pequeño charco de luz roja",
+   "cierre: la cola alcanza a la punta (ease-in), así que el arco se acorta rápido de la cola a la punta y desaparece",
+   "vacío (esperando el próximo ataque básico)"
+  ],
+  "layers": [
+   "cara de la hoja: banda de arco horizontal a la altura de la cintura, radio exterior por defecto 1.2, ancho 0.24, arco de 175 grados, ambos extremos afinados con una curva seno; rojo translúcido por dentro, más claro hacia el borde",
+   "borde: línea blanca de 1 px en el borde exterior con un tenue halo rojo por fuera; destella y se ensancha un poco al contacto",
+   "punta: un pequeño centelleo de cuatro puntas en la punta delantera, máximo en el contacto y apagado en 0.2 s",
+   "luz del suelo: un pequeño charco de luz roja bajo la punta del tajo, más brillante en el contacto"
+  ],
+  "params": {
+   "arc": "ángulo del tajo (grados)",
+   "reach": "radio del tajo",
+   "width": "grosor del tajo"
+  }
+ },
+ "full-circle-slash": {
+  "desc": "Un tajo rojo completo: un giro de 360° alrededor tuyo que dibuja un anillo rojo entero y se cierra de la cola a la punta.",
+  "timeline": [
+   "barrido completo: la punta del tajo toma impulso (ease-in-back) y después recorre un círculo entero (360°) en unos 0.12 s, dibujando un anillo rojo grande y completo",
+   "contacto: todo el borde destella en blanco, la cara se ensancha un poco, dos líneas brillantes finas fluyen por el anillo, el centelleo de la punta llega al máximo, unas 8 motas rojas salen despedidas por la tangente y en el suelo se enciende un anillo de luz roja",
+   "cierre: la cola alcanza a la punta (ease-in), así que el anillo se colapsa de la cola a la punta y se apaga; las motas despedidas frenan (resistencia) y caen por gravedad",
+   "vacío (esperando la próxima habilidad)"
+  ],
+  "layers": [
+   "cara de la hoja: anillo horizontal completo a la altura de la cintura, radio exterior por defecto 1.5, ancho 0.42, 360 grados (el parámetro de ángulo lo puede acortar), ambos extremos afinados con una curva seno; rojo translúcido por dentro, más claro hacia el borde",
+   "borde y líneas: línea blanca de 1 px en el borde exterior con un tenue halo rojo por fuera; dos líneas brillantes finas que fluyen a lo largo del anillo; ambas destellan y se ensanchan un poco al contacto",
+   "punta y motas: un centelleo de cuatro puntas en la punta delantera, máximo en el contacto; al contacto 8 motas rojas salen despedidas por la tangente, rápido y después lento (resistencia), cayendo por gravedad con estelas cortas",
+   "luz del suelo: un charco de luz roja bajo la punta del tajo, más brillante en el contacto"
+  ],
+  "params": {
+   "arc": "ángulo del tajo (grados)",
+   "reach": "radio del tajo",
+   "width": "grosor del tajo",
+   "motes": "motas despedidas"
+  }
+ },
+ "charge-slash": {
+  "desc": "Una embestida con la espada: el guerrero se lanza hacia adelante y una punta de espada roja (un cono de energía) cruza el suelo a toda velocidad hasta estallar en una estrella de luz al llegar.",
+  "timeline": [
+   "preparación: en el punto de partida (x = -1.5) destella un punto rojo y sale un pequeño golpe de aire hacia atrás con polvo",
+   "embestida: un cono de energía rojo con forma de punta de espada arranca con un impulso rápido y después acelera a lo largo de todo el recorrido (-1.5 a +1.5), arrastrando bandas de velocidad rojas y polvo del suelo, soltando chispas en el camino",
+   "impacto: al llegar, una estrella de luz roja (8 rayos finos y núcleo blanco incandescente) destella y se encoge, flash rojo con centelleo, dos anillos de choque en el suelo (rojo y polvo) salen disparados y el polvo se levanta alrededor",
+   "cierre: las bandas de velocidad se apagan, las chispas salen despedidas hacia atrás y arriba, frenan (resistencia) y caen por gravedad; el polvo se asienta",
+   "vacío (esperando la próxima habilidad)"
+  ],
+  "layers": [
+   "cono de energía: cono rojo con forma de punta de espada (1.05 × tamaño de largo, media base 0.44 × tamaño, punta hacia +x): bordes y arista central brillantes, cuerpo translúcido, punta blanco incandescente, pulsos que corren hacia atrás y un halo rojo tenue alrededor",
+   "bandas de velocidad: detrás del cono, una banda roja horizontal (0.14 de alto) con tres carriles brillantes y parpadeo, que se desvanece hacia la cola; se apaga rápido después del impacto",
+   "polvo: uno en el punto de partida, uno cada pocos pasos por el recorrido (sube donde pasó el cono, crece y se desvanece) y cinco alrededor del punto de impacto",
+   "estrella: una tarjeta roja orientada a cámara en el punto de impacto con 8 rayos finos (4 largos y 4 cortos alternados) y núcleo blanco incandescente, que se encoge en 0.26 s",
+   "efectos del impacto y chispas: flash rojo más centelleo, dos anillos de choque en el suelo (rojo, polvo) y 10 chispas (por defecto) disparadas hacia atrás y arriba, frenadas por resistencia y tiradas por la gravedad"
+  ],
+  "params": {
+   "dash": "distancia de la embestida",
+   "size": "tamaño del cono",
+   "motes": "cantidad de chispas"
+  }
+ },
+ "giant-sword": {
+  "desc": "Una espada gigante carmesí cae del cielo con la punta hacia abajo sobre el objetivo: el impacto agrieta el suelo, levanta anillos de choque, polvo y rocas, y la espada queda clavada vibrando con energía roja antes de elevarse y deshacerse en chispas.",
+  "timeline": [
+   "grieta en el cielo: se abre una grieta roja dentada sobre el objetivo con núcleo blanco incandescente, caen chispas y saltan rayos finos hacia el suelo; en el piso se dibuja un sello rojo de puntería que gira cada vez más rápido",
+   "caída: la espada gigante carmesí sale de la grieta con la punta hacia abajo, cada vez más rápido, algo inclinada al principio y enderezándose; arrastra una cola roja, líneas de velocidad y chispas mientras su sombra crece en el suelo",
+   "impacto: la punta se clava en el suelo con un destello blanco incandescente y una estrella de 12 rayos, cuatro anillos de choque en el suelo (blanco-rojo, polvo, rojo, rojo fino) y dos anillos en el aire; grietas dentadas y un cráter se abren alrededor de la hoja con brillo rojo, el polvo rueda hacia afuera, saltan rocas y chispas; la espada queda clavada y temblando",
+   "clavada: la espada se sostiene en el suelo, anillos de luz suben por la hoja, dos pulsos brillantes corren de la punta al pomo y las grietas siguen brillando",
+   "disolución: la espada se eleva cada vez más rápido mientras se desvanece en puntos (dither) y se convierte en chispas rojas que suben; las grietas y el polvo restante se apagan",
+   "vacío (esperando la próxima habilidad)"
+  ],
+  "layers": [
+   "grieta del cielo: una grieta dentada en forma de lente justo sobre el objetivo, con núcleo blanco incandescente y borde rojo, un halo rojo alrededor, rayos finos que saltan hacia el suelo y chispas que caen",
+   "sello de puntería: un sello rojo en el suelo (anillo exterior grueso + línea fina, anillo interior, 16 marcas, 4 flechas hacia adentro, punto central y un anillo de escaneo que se contrae) que gira más rápido a medida que se acerca la espada",
+   "espada gigante: una hoja sólida de metal carmesí (sección en rombo, 2.05 de largo, 0.62 de ancho, punta de 0.62; guarda cristalina de 1.8 de ancho; empuñadura y pomo redondo) con caras iluminadas, arista brillante y filos blanco incandescente; unos 3.1 de largo en total",
+   "estela de caída: una cola roja que se afina detrás de la hoja, tres estelas que suben desde el pomo y las dos puntas de la guarda, líneas de velocidad y chispas que va soltando en el camino",
+   "impacto: destello blanco incandescente y estrella de 12 rayos, cuatro anillos de choque en el suelo, dos anillos en el aire, 14 nubes de polvo que ruedan hacia afuera con una columna de polvo de 6 partes, 14 escombros con gravedad y un rebote (por defecto), 22 chispas (por defecto), grietas dentadas y un cráter",
+   "clavada y disolución: la espada tiembla, su halo pulsa, suben anillos por la hoja y dos pulsos brillantes recorren de la punta al pomo; al disolverse toda la espada sube y se desvanece en chispas rojas que flotan hacia arriba"
+  ],
+  "params": {
+   "size": "tamaño de la espada",
+   "cracks": "cantidad de grietas",
+   "debris": "escombros",
+   "sparks": "chispas"
   }
  }
 };

@@ -7,23 +7,19 @@ PXFX.define({
   stage: { ground: 'stone', tiles: true },
   palette: {
     blade: ['#2b3a9c', '#2454d4', '#2878ff', '#5ea8ff', '#aee6ff', '#f2fcff'],
-    cloth: ['#272a48', '#363d66', '#4a5684', '#62709c', '#8290b4'],
-    steel: ['#4c5068', '#6e7490', '#9aa2ba', '#c8d0e0', '#eef2f8'],
   },
   timeline: [
-    { t: [0, .38], zh: '起手（ease-in-back）：劍士持劍指向身後，再往後拉約一成弧長蓄力，拉到最後時劍尖閃出四角星光', en: 'wind-up (ease-in-back): the swordsman points the blade backwards, then draws it back about 10 % of the arc; a four-point glint flashes on the tip at full draw' },
+    { t: [0, .38], zh: '起手（ease-in-back）：刀光往後拉約一成弧長蓄力，拉到最後時四角星光在弧的起點閃一下', en: 'wind-up (ease-in-back): the slash draws back about 10 % of the arc; a four-point glint flashes at the start of the arc at full draw' },
     { t: [.38, .57], zh: '橫掃：刀光前端加速掃出，最後約 0.1 秒內掃過大半弧長（2–3 幀），在 0.57 秒以約 9 成弧長「命中」', en: 'sweep: the slash head accelerates; most of the arc appears in the last ~0.1 s (2–3 frames) and it connects at 0.57 s at about 90 % of the arc' },
     { t: [.57, .71], zh: '命中：停格，弧環外緣白閃、刀面加寬，光點沿切線甩出', en: 'contact: hit-stop; the rim flashes white, the face bulges wider, motes are flung off along the tangent' },
     { t: [.57, 1.02], zh: '餘勢：刀頭以 ease-out 慢慢推完最後一成弧長，弧環逐漸變細', en: 'follow-through: the head eases out over the last 10 % of the arc while the ring thins' },
-    { t: [.69, 1.29], zh: '收尾：尾端以 ease-in 加速追上前端，弧環由尾到頭急縮並熄滅', en: 'close: the tail chases the head with an ease-in, so the arc shrinks faster and faster from tail to tip and goes out' },
-    { t: [1.15, 1.75], zh: '劍士順勢轉回起手方向，甩出的光點受阻力減速後落地', en: 'the swordsman turns back to the start pose; flung motes slow down (drag) and drop' },
+    { t: [.69, 1.29], zh: '收尾：尾端以 ease-in 加速追上前端，弧環由尾到頭急縮並熄滅；甩出的光點受阻力減速後落地', en: 'close: the tail chases the head with an ease-in, so the arc shrinks faster and faster from tail to tip and goes out; flung motes slow down (drag) and drop' },
   ],
   layers: [
     { zh: '刀面：腰部高度的水平弧帶，預設外半徑 1.5、寬 0.55、弧長 300 度，兩端以 sin 曲線收尖；內側半透明藍、越近外緣越亮', en: 'blade face: horizontal arc band at waist height, default outer radius 1.5, width 0.55, 300 degree arc, both ends pinched by a sine taper; translucent blue inside, brighter towards the rim' },
     { zh: '亮刃：外緣 1–2 像素白色細線，外側再加一圈淡藍光暈；命中後 0.15 秒內白閃收回', en: 'edge: a 1–2 px white line on the outer rim with a faint blue halo outside; it flashes on contact and settles within 0.15 s' },
     { zh: '流線：刀面內 3 條細亮線，沿弧向前流動，只覆蓋弧的中段', en: 'streaks: 3 thin bright lines inside the face flowing along the arc, covering only its middle span' },
-    { zh: '刀頭：前端四角星閃光；命中時約 10 粒光點沿切線甩出，先快後慢（阻力）並受重力下墜，帶短拖影', en: 'head: a four-point sparkle on the leading tip; on contact about 10 motes fly off along the tangent, fast then slow (drag), falling under gravity with short streaks' },
-    { zh: '劍士：膠囊身體＋細長劍，劍尖始終對準刀光前端；地面被刀頭照亮，命中瞬間最亮', en: 'swordsman: capsule body with a long thin sword that always points at the slash head; the head lights the ground, brightest at contact' },
+    { zh: '刀頭：前端四角星閃光；命中時約 10 粒光點沿切線甩出，先快後慢（阻力）並受重力下墜，帶短拖影；地面被刀頭照亮，命中瞬間最亮', en: 'head: a four-point sparkle on the leading tip; on contact about 10 motes fly off along the tangent, fast then slow (drag), falling under gravity with short streaks; the head lights the ground, brightest at contact' },
   ],
   params: {
     arc: { zh: '揮斬角度（度）', en: 'arc angle (deg)', min: 90, max: 340, step: 5, value: 300 },
@@ -32,7 +28,7 @@ PXFX.define({
     motes: { zh: '甩出光點數量', en: 'flung motes', min: 0, max: 24, step: 1, value: 10 },
   },
   draw(p, t) {
-    const B = this.palette.blade, CL = this.palette.cloth, ST = this.palette.steel;
+    const B = this.palette.blade;
     const W0 = .05, HIT = .57, CONTACT = .9, Z = .62, A0 = -2.35;
     const R = p.param('reach'), SPAN = p.param('arc') * Math.PI / 180, WID = Math.min(p.param('width'), R - .2);
     const a = t - HIT;
@@ -41,13 +37,7 @@ PXFX.define({
     if (t < HIT) head = CONTACT * p.easeInBack(p.ph(t, W0, HIT), 1.7);
     else head = CONTACT + (1 - CONTACT) * p.easeOutCubic(p.ph(a, 0, .45));
     const tail = a > 0 ? head * p.easeInCubic(p.ph(a, .12, .72)) : 0;
-    // facing: the sword follows the slash head, then turns back to the start pose
-    let face = A0 + SPAN * head;
-    if (a > .58) {
-      const k = p.ease(p.ph(a, .58, 1.18));
-      face = A0 + SPAN + (SPAN >= Math.PI ? (p.TAU - SPAN) * k : -SPAN * k);
-    }
-    this.hero(p, face, R, CL, ST);
+    const face = A0 + SPAN * head;
 
     // glint on the tip at full draw
     const g = p.env(t, .18, .26, .3, .38);
@@ -93,16 +83,5 @@ PXFX.define({
     const ha = A0 + head * SPAN, hc = Math.cos(ha), hs = Math.sin(ha);
     if (a < .3) p.sparkle(hc * R, hs * R, Z, 3 + 3 * fl, B, fade);
     p.light(hc * R, hs * R, Z, 1.1 + .5 * fl, B, (.45 + .45 * fl) * fade);
-  },
-  // a small swordsman at the origin; ang = direction the sword points (radial), reach = slash radius
-  hero(p, ang, reach, CL, ST) {
-    const c = Math.cos(ang), s = Math.sin(ang), px = -s, py = c, L = reach - .12;
-    p.capsule([px * .1, py * .1, .02], [px * .05, py * .05, .42], .055, .065, CL);
-    p.capsule([-px * .1, -py * .1, .02], [-px * .05, -py * .05, .42], .055, .065, CL);
-    p.capsule([0, 0, .42], [0, 0, .76], .13, .11, CL);
-    p.ball(0, 0, .93, .1, ST, { lit: .1 });
-    p.capsule([c * .06 + px * .1, s * .06 + py * .1, .74], [c * .3, s * .3, .62], .045, .04, CL, { shadow: false });
-    p.capsule([c * .3 - px * .07, s * .3 - py * .07, .62], [c * .3 + px * .07, s * .3 + py * .07, .62], .03, .03, ST, { shadow: false });
-    p.capsule([c * .32, s * .32, .62], [c * L, s * L, .62], .036, .022, ST, { shadow: false, lit: .35 });
   },
 });
