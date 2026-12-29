@@ -1701,7 +1701,7 @@
   "descEn": "Level up: a golden pillar of light erupts around the character, rings of light climb it, a golden sigil spins on the ground and golden motes float upward."
  },
  {
-  "n": 80,
+  "n": 84,
   "id": "impact-slash",
   "zh": "Tajo Final",
   "en": "Final Slash",
@@ -1712,7 +1712,7 @@
   "descEn": "Impact frame for a final blow: a strobe of ink-and-paper comic frames (a huge diagonal slash, focus lines, a star and an inverted detonation) that bursts into an amber flash and dissolves in dots."
  },
  {
-  "n": 81,
+  "n": 85,
   "id": "impact-burst",
   "zh": "Estallido Final",
   "en": "Final Burst",
@@ -1723,7 +1723,7 @@
   "descEn": "Impact frame for a final blow: converging focus lines, a growing ink-and-paper explosion star and an inverted detonation that burst into a red-orange flash and dissolve in dots."
  },
  {
-  "n": 82,
+  "n": 86,
   "id": "impact-cross",
   "zh": "Corte Cruzado",
   "en": "Cross Cut",
@@ -1736,7 +1736,7 @@
   "descEn": "Impact frame for a final blow: a giant ink-and-paper X with focus lines and an inverted detonation that bursts into an astral-blue flash and dissolves in dots."
  },
  {
-  "n": 83,
+  "n": 87,
   "id": "impact-verdict",
   "zh": "Veredicto",
   "en": "Verdict",
@@ -1747,7 +1747,7 @@
   "descEn": "Impact frame for a final blow: a giant sword silhouette drops from the top in ink and paper and, on impact, bursts into a golden pillar of light with a ring and sparks."
  },
  {
-  "n": 84,
+  "n": 88,
   "id": "impact-eclipse",
   "zh": "Eclipse",
   "en": "Eclipse",
