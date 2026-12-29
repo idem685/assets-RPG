@@ -1,0 +1,36 @@
+{
+ "dungeon-portal": {
+  "rama": "mundo",
+  "tecla": "portal",
+  "animacion": "Portal",
+  "file": "dungeon-portal.png",
+  "mode": "25d",
+  "width": 160,
+  "height": 100,
+  "fps": 20,
+  "cols": 8,
+  "rows": 6,
+  "frames": 41,
+  "seconds": 2.06,
+  "originX": 80,
+  "originY": 74.5,
+  "loop": 2.2
+ },
+ "level-up": {
+  "rama": "mundo",
+  "tecla": "nivel",
+  "animacion": "Subida de Nivel",
+  "file": "level-up.png",
+  "mode": "25d",
+  "width": 160,
+  "height": 100,
+  "fps": 20,
+  "cols": 8,
+  "rows": 4,
+  "frames": 31,
+  "seconds": 1.56,
+  "originX": 80,
+  "originY": 74.5,
+  "loop": 1.62
+ }
+}

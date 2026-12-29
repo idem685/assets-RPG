@@ -1,0 +1,36 @@
+{
+ "bone-shatter": {
+  "rama": "enemigos",
+  "tecla": "muerte_esqueleto",
+  "animacion": "Muerte de Esqueleto",
+  "file": "bone-shatter.png",
+  "mode": "25d",
+  "width": 160,
+  "height": 100,
+  "fps": 20,
+  "cols": 8,
+  "rows": 4,
+  "frames": 32,
+  "seconds": 1.58,
+  "originX": 80,
+  "originY": 71.6,
+  "loop": 1.72
+ },
+ "enemy-death": {
+  "rama": "enemigos",
+  "tecla": "muerte_default",
+  "animacion": "Muerte de Enemigo",
+  "file": "enemy-death.png",
+  "mode": "25d",
+  "width": 160,
+  "height": 100,
+  "fps": 20,
+  "cols": 8,
+  "rows": 4,
+  "frames": 30,
+  "seconds": 1.48,
+  "originX": 80,
+  "originY": 72.6,
+  "loop": 1.62
+ }
+}

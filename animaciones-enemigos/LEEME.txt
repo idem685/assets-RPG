@@ -1,0 +1,12 @@
+Animaciones de muerte de enemigos - exportadas del Pixel VFX Codex
+= Formato: 2.5D (camara del juego), 160x100 por cuadro, 20 fps, fondo transparente, sin props ni isla.
+= Cada PNG es una hoja de cuadros: se lee de izquierda a derecha y de arriba abajo (cols x rows del manifest).
+= originX / originY: pixel de la hoja que corresponde al punto del SUELO donde muere el enemigo (sus pies).
+= Duracion y cuadros ya incluyen la capa de "sensacion de impacto" (hit-stop, ritmo, destello); sin sacudida de camara.
+= No dibuja al personaje ni el arma: solo el efecto; sirve para cualquier enemigo (la hoja se dibuja encima del sprite al morir).
+= Muerte de Esqueleto (bone-shatter): exclusiva del esqueleto. El estallido inicial es el cuadro 3 (0.10s); los huesos vuelan y rebotan hasta ~1.1s y se deshacen en polvo hasta el final.
+= Muerte de Enemigo (enemy-death): la DEFAULT, neutra (humo claro + espiritu azul), se comparte con el orco y todos los enemigos nuevos. El estallido inicial es el cuadro 3 (0.10s).
+= Regenerar: node tools/export-game.mjs <ids> --out ../animaciones-enemigos (en pixel-vfx-codex-1.0.0).
+
+ENEMIGOS  muerte_esqueleto   bone-shatter    Muerte de Esqueleto     32 cuadros 8x4  1.58s  origen 80,71.6
+ENEMIGOS  muerte_default     enemy-death     Muerte de Enemigo       30 cuadros 8x4  1.48s  origen 80,72.6
