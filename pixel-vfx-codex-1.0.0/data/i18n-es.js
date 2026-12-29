@@ -1996,5 +1996,29 @@ window.PXFX_ES = {
    "lines": "densidad de líneas de foco",
    "embers": "brasas"
   }
+ },
+ "giant-black-hole": {
+  "desc": "Un agujero negro colosal que se come la escena: su lente gravitacional retuerce todo el mapa alrededor, un disco de acreción enorme gira y se traga escombros hasta que colapsa en un estallido.",
+  "timeline": [
+   "presagio: en el aire aparece un puntito negro y unas líneas de luz se aceleran hacia él",
+   "formación: el núcleo negro se abre de golpe (con rebote), el enorme disco de acreción sale después; todo el mapa (baldosas, pilares, escombros) se curva en un remolino bajo la lente gravitacional mientras por el centro asoma un campo de estrellas",
+   "sostenido: el disco gira rápido y pulsa, tres brazos espirales brillantes se enroscan hacia adentro y la lente retuerce la escena en un remolino que tiembla; las rocas arrancadas del suelo espiralan hacia el agujero cada vez más rápido; en cada bocado (1.3, 2.1, 2.9 y 3.7 s) toda la lente da un trago, el disco destella y un anillo sale disparado desde el borde",
+   "colapso: el disco y el núcleo se hinchan un poco y después se encogen hasta un punto (ease-in-back) girando cada vez más rápido mientras la distorsión se desenrolla",
+   "final: un destello blanco incandescente con una gran estrella, lo más brillante en los primeros cuadros, y un anillo fino que sale disparado, se afina y desaparece"
+  ],
+  "layers": [
+   "lente gravitacional de cuadro completo: una lente de 5.9 de radio centrada en el agujero (llega a las esquinas del cuadro); cada píxel muestrea θ − θE²/θ más un giro que crece hacia el centro y dobla todo el mapa en un remolino; las zonas vacías dentro del radio 3.05 se vuelven espacio violeta oscuro con estrellas, más oscuro hacia el núcleo",
+   "horizonte de sucesos: una esfera negra de 0.95 de radio rodeada por un anillo de fotones blanco, con arcos luminosos arriba y abajo (el disco doblado por la lente) que giran con el disco",
+   "disco de acreción: anillo horizontal de 1.25 a 2.85 con muchas bandas ruidosas girando hacia adentro, blanco incandescente por dentro y violeta azulado por fuera, más brillante del lado que mira a la cámara; más tres brazos espirales logarítmicos brillantes y el anillo fino que sale en cada bocado",
+   "chispas: 36 puntos de luz cayendo en espiral, el radio se encoge como u³ (más rápido cuanto más cerca) y se estiran en trazos cortos en la segunda mitad",
+   "escombros: 10 rocas (una de cada tres es un pedrusco grande) arrancadas del suelo a radio 2.6–4, saltan, suben en espiral acelerando y encogiéndose hasta ser tragadas; el suelo brilla naranja debajo"
+  ],
+  "params": {
+   "holeSize": "tamaño del agujero",
+   "lens": "intensidad de la distorsión",
+   "spin": "giro del disco",
+   "debris": "cantidad de rocas",
+   "motes": "chispas en caída"
+  }
  }
 };

@@ -32,5 +32,22 @@
   "originX": 80,
   "originY": 74.5,
   "loop": 1.62
+ },
+ "giant-black-hole": {
+  "rama": "mundo",
+  "tecla": "agujero_negro",
+  "animacion": "Agujero Negro Gigante",
+  "file": "giant-black-hole.png",
+  "mode": "25d",
+  "width": 160,
+  "height": 100,
+  "fps": 20,
+  "cols": 8,
+  "rows": 13,
+  "frames": 102,
+  "seconds": 5.1,
+  "originX": 80,
+  "originY": 70.7,
+  "loop": 5.2
  }
 }

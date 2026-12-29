@@ -1758,5 +1758,18 @@
   ],
   "descEs": "Cuadro de impacto para un golpe final: un sol negro con corona dentada crece en tinta y papel y estalla en una corona violeta con brasas y destellos.",
   "descEn": "Impact frame for a final blow: a black sun with a ragged corona grows in ink and paper and bursts into a violet corona with embers and twinkles."
+ },
+ {
+  "n": 89,
+  "id": "giant-black-hole",
+  "zh": "Agujero Negro Gigante",
+  "en": "Giant Black Hole",
+  "descZh": "Un agujero negro colosal que se come la escena: su lente gravitacional retuerce todo el mapa alrededor, un disco de acreción enorme gira y se traga escombros hasta que colapsa en un estallido.",
+  "descEn": "A colossal black hole that swallows the scene: its gravitational lens twists the whole map around it while a huge accretion disk spins and devours debris, until it collapses in a burst.",
+  "category": "area",
+  "schools": [
+   "astral"
+  ],
+  "color": "#ffab42"
  }
 ]

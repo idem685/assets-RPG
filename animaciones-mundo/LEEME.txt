@@ -1,11 +1,13 @@
-Animaciones del mundo (portal y subida de nivel) - exportadas del Pixel VFX Codex
+Animaciones del mundo (portal, subida de nivel y agujero negro gigante) - exportadas del Pixel VFX Codex
 = Formato: 2.5D (camara del juego), 160x100 por cuadro, 20 fps, fondo transparente, sin props ni isla.
 = Cada PNG es una hoja de cuadros: se lee de izquierda a derecha y de arriba abajo (cols x rows del manifest).
 = originX / originY: pixel de la hoja que corresponde al punto del SUELO del efecto.
 = Duracion y cuadros ya incluyen la capa de "sensacion de impacto" (hit-stop, ritmo, destello); sin sacudida de camara.
 = Portal (dungeon-portal): origen = centro del portal en el suelo. Abre en el cuadro 6 y queda abierto desde el cuadro 11 (0.50s) hasta el 29; empieza a cerrarse y desaparece en el cuadro 38 (1.85s).
 = Subida de Nivel (level-up): origen = pies del personaje. La columna dorada sale en el cuadro 2 (0.05s), se mantiene hasta el cuadro 20 y se desvanece hasta el final. Se dibuja encima del personaje (es luz).
+= Agujero Negro Gigante (giant-black-hole): origen = punto del SUELO bajo el agujero (el centro del agujero queda 1.7 unidades por encima). Formado en el cuadro 18 (0.85s); se traga escombros en los cuadros 26/42/58/74; colapsa y estalla en el cuadro 92 (4.55s). El vórtice estrellado ocupa ~2/3 del cuadro; las esquinas quedan transparentes. La hoja NO puede torcer el mapa real de Roblox: eso, si se quiere, es un efecto de pantalla del lado del motor.
 = Regenerar: node tools/export-game.mjs <ids> --out ../animaciones-mundo (en pixel-vfx-codex-1.0.0).
 
-MUNDO     portal    dungeon-portal  Portal                  41 cuadros 8x6  2.06s  origen 80,74.5
-MUNDO     nivel     level-up        Subida de Nivel         31 cuadros 8x4  1.56s  origen 80,74.5
+MUNDO     portal          dungeon-portal    Portal                  41 cuadros 8x6  2.06s  origen 80,74.5
+MUNDO     nivel           level-up          Subida de Nivel         31 cuadros 8x4  1.56s  origen 80,74.5
+MUNDO     agujero_negro   giant-black-hole  Agujero Negro Gigante   102 cuadros 8x13  5.10s  origen 80,70.7
