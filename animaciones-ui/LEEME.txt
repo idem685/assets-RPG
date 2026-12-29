@@ -1,0 +1,18 @@
+Auras y estallidos para la ruleta de razas (UI) - exportados del Pixel VFX Codex
+= Formato: 2D (de frente), 760x210 por cuadro (1 px de la hoja = 1 px de UI en pantalla, 1:1), 20 fps, fondo transparente.
+= Cada PNG es una hoja de cuadros: se lee de izquierda a derecha y de arriba abajo (cols x rows del manifest).
+= originX / originY = 380,105: centro de la celda = centro del panel Ruleta. "foco" = 380,93: centro de la tarjeta ganadora (ticker).
+= Se dibujan ENCIMA del panel Ruleta (el mismo rectangulo de 760x210 que el Frame "Roulette" de RaceGui.luau, centrado en pantalla), sin bloquear clics.
+= roll-aura.png: bucle perfecto de 1.60 s (32 cuadros). Reproducir en loop mientras la ruleta gira (rouletteActive).
+= roll-reveal-<rareza>.png: se reproduce UNA vez al revelar (finishRoulette), 24 cuadros / 1.20 s. Elegir la hoja segun la rareza sorteada:
+     Comun -> roll-reveal-comun.png | Rara -> roll-reveal-rara.png | Epica -> roll-reveal-epica.png
+     Legendaria -> roll-reveal-legendaria.png | Secreta -> roll-reveal-secreta.png (estas dos traen una segunda ola y la cola de confeti llega a ~1.15 s)
+= El golpe (flash, rayos, contorno) pasa en los primeros 0.35 s: con el hold de 0.5 s de las rarezas normales se puede cortar ahi; en Legendaria/Secreta dura todo el hold de 1.35 s.
+= Regenerar: node tools/export-ui.mjs (en pixel-vfx-codex-1.0.0).
+
+roll-aura                 roll-aura.png               32 cuadros 8x4  1.60s  loop  ruleta-giro
+roll-reveal-comun         roll-reveal-comun.png       24 cuadros 8x3  1.20s  una vez   rareza Comun #b4becd
+roll-reveal-rara          roll-reveal-rara.png        24 cuadros 8x3  1.20s  una vez   rareza Rara #5fb4ff
+roll-reveal-epica         roll-reveal-epica.png       24 cuadros 8x3  1.20s  una vez   rareza Epica #c378ff
+roll-reveal-legendaria    roll-reveal-legendaria.png  24 cuadros 8x3  1.20s  una vez   rareza Legendaria #ffc355
+roll-reveal-secreta       roll-reveal-secreta.png     24 cuadros 8x3  1.20s  una vez   rareza Secreta #ff5a82

@@ -1,0 +1,138 @@
+{
+ "roll-aura": {
+  "file": "roll-aura.png",
+  "effect": "roll-aura",
+  "mode": "2d",
+  "width": 760,
+  "height": 210,
+  "fps": 20,
+  "cols": 8,
+  "rows": 4,
+  "frames": 32,
+  "seconds": 1.6,
+  "originX": 380,
+  "originY": 105,
+  "foco": {
+   "x": 380,
+   "y": 93
+  },
+  "ui": "ruleta-giro",
+  "loop": true,
+  "nota": "Overlay encima del panel Roulette (760x210). Loop perfecto: se repite mientras la ruleta gira."
+ },
+ "roll-reveal-comun": {
+  "file": "roll-reveal-comun.png",
+  "effect": "roll-reveal",
+  "mode": "2d",
+  "width": 760,
+  "height": 210,
+  "fps": 20,
+  "cols": 8,
+  "rows": 3,
+  "frames": 24,
+  "seconds": 1.2,
+  "originX": 380,
+  "originY": 105,
+  "foco": {
+   "x": 380,
+   "y": 93
+  },
+  "ui": "ruleta-revelacion",
+  "rareza": "Comun",
+  "color": "#b4becd",
+  "loop": false,
+  "nota": "Una vez al revelar la raza (Comun). El golpe va en los primeros 0.35 s; la cola de chispas dura ~0.9 s (~1.15 s en Legendaria/Secreta)."
+ },
+ "roll-reveal-rara": {
+  "file": "roll-reveal-rara.png",
+  "effect": "roll-reveal",
+  "mode": "2d",
+  "width": 760,
+  "height": 210,
+  "fps": 20,
+  "cols": 8,
+  "rows": 3,
+  "frames": 24,
+  "seconds": 1.2,
+  "originX": 380,
+  "originY": 105,
+  "foco": {
+   "x": 380,
+   "y": 93
+  },
+  "ui": "ruleta-revelacion",
+  "rareza": "Rara",
+  "color": "#5fb4ff",
+  "loop": false,
+  "nota": "Una vez al revelar la raza (Rara). El golpe va en los primeros 0.35 s; la cola de chispas dura ~0.9 s (~1.15 s en Legendaria/Secreta)."
+ },
+ "roll-reveal-epica": {
+  "file": "roll-reveal-epica.png",
+  "effect": "roll-reveal",
+  "mode": "2d",
+  "width": 760,
+  "height": 210,
+  "fps": 20,
+  "cols": 8,
+  "rows": 3,
+  "frames": 24,
+  "seconds": 1.2,
+  "originX": 380,
+  "originY": 105,
+  "foco": {
+   "x": 380,
+   "y": 93
+  },
+  "ui": "ruleta-revelacion",
+  "rareza": "Epica",
+  "color": "#c378ff",
+  "loop": false,
+  "nota": "Una vez al revelar la raza (Epica). El golpe va en los primeros 0.35 s; la cola de chispas dura ~0.9 s (~1.15 s en Legendaria/Secreta)."
+ },
+ "roll-reveal-legendaria": {
+  "file": "roll-reveal-legendaria.png",
+  "effect": "roll-reveal",
+  "mode": "2d",
+  "width": 760,
+  "height": 210,
+  "fps": 20,
+  "cols": 8,
+  "rows": 3,
+  "frames": 24,
+  "seconds": 1.2,
+  "originX": 380,
+  "originY": 105,
+  "foco": {
+   "x": 380,
+   "y": 93
+  },
+  "ui": "ruleta-revelacion",
+  "rareza": "Legendaria",
+  "color": "#ffc355",
+  "loop": false,
+  "nota": "Una vez al revelar la raza (Legendaria). El golpe va en los primeros 0.35 s; la cola de chispas dura ~0.9 s (~1.15 s en Legendaria/Secreta)."
+ },
+ "roll-reveal-secreta": {
+  "file": "roll-reveal-secreta.png",
+  "effect": "roll-reveal",
+  "mode": "2d",
+  "width": 760,
+  "height": 210,
+  "fps": 20,
+  "cols": 8,
+  "rows": 3,
+  "frames": 24,
+  "seconds": 1.2,
+  "originX": 380,
+  "originY": 105,
+  "foco": {
+   "x": 380,
+   "y": 93
+  },
+  "ui": "ruleta-revelacion",
+  "rareza": "Secreta",
+  "color": "#ff5a82",
+  "loop": false,
+  "nota": "Una vez al revelar la raza (Secreta). El golpe va en los primeros 0.35 s; la cola de chispas dura ~0.9 s (~1.15 s en Legendaria/Secreta)."
+ }
+}

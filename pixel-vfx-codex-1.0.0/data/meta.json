@@ -1623,5 +1623,31 @@
   ],
   "descEs": "La definitiva del espadachín: ráfagas de tajos que cruzan al enemigo desde todos lados mientras un remolino lo sostiene en el aire, y un corte vertical gigante que estalla al caer.",
   "descEn": "The swordsman ultimate: dashes and rift cuts flurry across the enemy from every side while a whirlwind holds it up, finished by a huge vertical cut that bursts on the ground."
+ },
+ {
+  "n": 78,
+  "id": "roll-aura",
+  "zh": "Aura de Ruleta",
+  "en": "Roll Aura",
+  "color": "#a37dff",
+  "category": "screen",
+  "schools": [
+   "astral"
+  ],
+  "descEs": "Aura para la ruleta de razas: un sello arcano violeta que gira sobre el panel mientras sale \"GIRANDO…\", con un barrido de luz, destellos y chispas que suben. Bucle perfecto de 1.6 s.",
+  "descEn": "Race-roll aura: a violet arcane sigil spinning over the roulette panel while it rolls, with a light sweep, twinkles and rising motes. Seamless 1.6 s loop."
+ },
+ {
+  "n": 79,
+  "id": "roll-reveal",
+  "zh": "Estallido de Rareza",
+  "en": "Rarity Burst",
+  "color": "#b47cff",
+  "category": "screen",
+  "schools": [
+   "astral"
+  ],
+  "descEs": "Estallido para la revelación de la ruleta de razas: un golpe de luz alrededor de la tarjeta ganadora en el color de la rareza sorteada (común, rara, épica, legendaria o secreta). Legendaria y Secreta suman una segunda ola.",
+  "descEn": "Race-roll reveal burst: a burst of light around the winning card in the colour of the rolled rarity (común, rara, épica, legendaria or secreta). Legendaria and Secreta add a second wave."
  }
 ]

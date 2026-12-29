@@ -1793,5 +1793,42 @@ window.PXFX_ES = {
    "shards": "esquirlas de cristal",
    "sparks": "chispas"
   }
+ },
+ "roll-aura": {
+  "desc": "Aura para la ruleta de razas: un sello arcano violeta que gira sobre el panel mientras sale \"GIRANDO…\", con un barrido de luz, destellos y chispas que suben. Bucle perfecto de 1.6 s.",
+  "timeline": [
+   "bucle: centrado en la tarjeta ganadora, un anillo exterior de 8 trazos y otro intermedio de 12 giran en sentidos opuestos mientras un anillo fino interior y una estrella de 8 puntas giran despacio; dos bandas de brillo diagonales cruzan todo el panel una vez cada 1.6 s; 16 destellos de cuatro puntas y 10 motas que suben parpadean encima, y el borde interno del panel brilla suave"
+  ],
+  "layers": [
+   "marco del panel: capa UI de 760×210 superpuesta al panel Ruleta del juego (centro 380,93 sobre la tarjeta ganadora); solo se dibuja luz, el resto es transparente",
+   "sello: centrado en la tarjeta ganadora, anillo de radio 84 con 8 trazos y 8 nodos en rombo, anillo de radio 67 con 12 trazos, anillo fino de radio 46, 16 marcas y estrella de 8 puntas, todo girando en períodos enteros de simetría (vuelve a su sitio cada 1.6 s)",
+   "luz: halo violeta suave detrás del sello (dos respiraciones por bucle), un borde interno violeta tenue en el panel y dos barridos diagonales de brillo (uno cada 1.6 s)",
+   "partículas: 16 destellos de cuatro puntas que parpadean en períodos de 1 o 2 bucles en puntos dispersos, y 10 motas de uno a dos píxeles que suben meciéndose"
+  ],
+  "params": {
+   "size": "tamaño del sello",
+   "spin": "velocidad de giro",
+   "glow": "brillo"
+  }
+ },
+ "roll-reveal": {
+  "desc": "Estallido para la revelación de la ruleta de razas: un golpe de luz alrededor de la tarjeta ganadora en el color de la rareza sorteada (común, rara, épica, legendaria o secreta). Legendaria y Secreta suman una segunda ola.",
+  "timeline": [
+   "destello: un flash blanco incandescente sobre la tarjeta ganadora (primeros 0.15 s) mientras su contorno redondeado sale disparado hacia afuera y se apaga",
+   "rayos: 16 cuñas de luz alternando largas y cortas crecen desde alrededor de la tarjeta (ease-out-expo), girando lento mientras se afinan y desaparecen",
+   "anillos: dos anillos de choque circulares salen del borde de la tarjeta uno tras otro, afinándose y desvaneciéndose",
+   "destellos: 18 estrellas de cuatro puntas aparecen alrededor de la tarjeta y por todo el panel mientras 34 confetis de 2–3 píxeles salen despedidos hacia afuera, frenados por resistencia y tironeados un poco hacia abajo",
+   "(solo Legendaria y Secreta) segunda ola: 20 rayos más finos girando al revés, un anillo de 28 trazos y 6 destellos extra; la cola de confeti se alarga hasta ~1.15 s"
+  ],
+  "layers": [
+   "una sola tarjeta de luz 2D (760×210, centro 380,93 sobre la tarjeta ganadora); todos los elementos usan la misma rampa de rareza, los valores más altos van hacia el blanco",
+   "núcleo y contorno: flash circular en el centro (radio ~72 px, se apaga en 0.16 s) y un contorno redondeado del tamaño de la tarjeta ganadora (144×102) que se expande hasta ~3x",
+   "rayos y anillos: 16 cuñas de luz (largas/cortas) más dos anillos de choque; Legendaria y Secreta agregan una segunda ola de 20 cuñas más finas y un anillo de 28 trazos",
+   "destellos y confeti: 18 estrellas de cuatro puntas más 34 cuadraditos de confeti (brillantes y apagados alternados) lanzados desde el borde de la tarjeta"
+  ],
+  "params": {
+   "rarity": "rareza (1 común, 2 rara, 3 épica, 4 legendaria, 5 secreta)",
+   "power": "brillo"
+  }
  }
 };
