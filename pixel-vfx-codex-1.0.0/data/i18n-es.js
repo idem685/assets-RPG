@@ -1830,5 +1830,171 @@ window.PXFX_ES = {
    "rarity": "rareza (1 común, 2 rara, 3 épica, 4 legendaria, 5 secreta)",
    "power": "brillo"
   }
+ },
+ "bone-shatter": {
+  "desc": "Muerte de esqueleto: el cuerpo se deshace en una nube de polvo de hueso mientras el cráneo y los huesos saltan, rebotan en el suelo, quedan tirados un instante y se deshacen en polvo; un alma violeta se eleva y se va.",
+  "timeline": [
+   "desmoronamiento: un destello color hueso con centelleo, un anillo de choque y una nube de polvo de hueso estallan mientras el cráneo y los huesos salen disparados hacia arriba y hacia afuera desde la altura del cuerpo",
+   "rebote: los huesos giran y caen por gravedad, rebotan una vez en el suelo y quedan tumbados; en cada caída se levanta un pequeño nubarrón de polvo",
+   "alma: un jirón violeta serpentea hacia arriba desde encima de los huesos con una cola corta y se apaga alrededor de 1.45 s",
+   "deshacerse: los huesos y el cráneo dispersos se desvanecen con tramado mientras se hunden un poco, el polvo se asienta y el suelo queda limpio"
+  ],
+  "layers": [
+   "huesos: 14 huesos sólidos por defecto (dos bolas redondas en cada extremo más un eje, con luz y sombra) que vuelan en parábolas hacia arriba y afuera, giran, caen por gravedad, rebotan una vez y quedan planos",
+   "cráneo: un cráneo más grande (bóveda, mandíbula y dos cuencas oscuras) que vuela más alto y más lejos, gira, cae y rebota",
+   "estallido: destello color hueso con centelleo, un anillo de choque color hueso, 7 nubes de polvo de hueso que ruedan hacia afuera, 5 nubarrones pequeños al caer y una docena de astillas de hueso",
+   "alma: un jirón violeta con una cola de 3 puntos que sube serpenteando, con la punta centelleando"
+  ],
+  "params": {
+   "bones": "cantidad de huesos",
+   "size": "tamaño de los huesos",
+   "soul": "jirón de alma"
+  }
+ },
+ "enemy-death": {
+  "desc": "Muerte de enemigo genérica: el cuerpo desaparece en una nube de humo claro que se enrolla hacia arriba mientras un pequeño espíritu azul se eleva y se despide con un centelleo. Sirve para cualquier enemigo.",
+  "timeline": [
+   "pop: un destello gris blanco con centelleo, un anillo de choque en los pies y 5 nubes claras que salen a la altura del cuerpo",
+   "humo: 7 nubes crecen y se enrollan hacia arriba desde la altura del cuerpo (rápido y después lento), meciéndose antes de desvanecerse",
+   "espíritu: un orbe azul claro sube despacio desde el cuerpo por un camino ondulante con una cola de 3 puntos; arriba centellea como una estrellita de cuatro puntas y se apaga",
+   "polvo: 8 motas grises salen disparadas y caen por gravedad mientras un anillo fino de polvo y un charco de luz fría se apagan en el suelo"
+  ],
+  "layers": [
+   "humo: 5 nubes que ruedan hacia afuera (radio 0.2 a 0.38) y 7 que se enrollan hacia arriba (radio 0.16 a 0.4, subiendo hasta 1.7–2.1), gris blanco claro y semitransparentes con tramado",
+   "orbe espiritual: un orbe azul claro (halo de 0.16 más un punto brillante de 2 px) que sube de 0.85 a 2.85 por un camino ondulante con cola de 3 puntos y termina en un centelleo de cuatro puntas",
+   "estallido: un destello gris blanco con centelleo, un anillo de choque en los pies, 8 motas grises, más un anillo fino de polvo y luz fría en el suelo"
+  ],
+  "params": {
+   "smoke": "nubes de humo",
+   "spirit": "orbe espiritual",
+   "dust": "motas de polvo"
+  }
+ },
+ "dungeon-portal": {
+  "desc": "Un portal violeta que se abre desde una grieta de luz hasta volverse un óvalo con un vórtice giratorio dentro de un marco brillante; atrae chispas hacia adentro y se cierra de nuevo en un destello.",
+  "timeline": [
+   "grieta: un punto de luz violeta en el objetivo se estira hacia arriba y hacia abajo hasta formar una grieta vertical de luz, como un ojo cerrado",
+   "apertura: la grieta se abre hacia los costados hasta volverse un portal ovalado (con un pequeño rebote) mientras se forma un marco brillante y aparece un remolino violeta adentro",
+   "portal abierto: dos brazos del remolino giran adentro, el marco brilla con runas que parpadean, 14 chispas son atraídas en espiral desde afuera, arcos finos crepitan sobre la membrana y el sello del suelo gira y brilla",
+   "cierre: el portal se angosta hasta volver a ser una grieta de luz, el marco y el remolino son absorbidos, la grieta destella y desaparece"
+  ],
+  "layers": [
+   "membrana: un vórtice ovalado vertical (radio 0.9 × 1.32, centrado a altura 1.42) con tres brazos que se enroscan hacia adentro, borde más claro y centro más oscuro",
+   "marco: un marco ovalado brillante de 0.085 de grosor (más claro en ambos bordes) con un halo tenue por fuera y 9 marcas rúnicas que parpadean a lo largo de él",
+   "chispas y arcos: 14 chispas entran en espiral desde afuera hacia el centro (más rápido cuanto más cerca), 3 son blanco azuladas; de vez en cuando saltan arcos finos sobre la membrana",
+   "suelo: un sello circular violeta (anillo exterior, anillo discontinuo que gira al revés, 12 marcas, anillo central) con un charco de luz violeta"
+  ],
+  "params": {
+   "width": "ancho del portal",
+   "runes": "cantidad de chispas",
+   "arcs": "arcos de luz"
+  }
+ },
+ "level-up": {
+  "desc": "Subida de nivel: una columna dorada de luz rodea al personaje, anillos de luz suben por ella, un sello dorado gira en el suelo y chispas doradas ascienden.",
+  "timeline": [
+   "erupción: el sello dorado bajo el personaje destella, un anillo de choque sale disparado y una columna dorada de luz sube recta desde el suelo rodeando al personaje (rápido y después lento), con núcleo blanco incandescente y paredes del tubo encendidas",
+   "ascenso: 4 anillos de luz suben uno tras otro desde los pies (ensanchándose un poco), chispas y estrellitas doradas no paran de subir desde el suelo y la columna pulsa",
+   "desvanecimiento: la columna se afina y se disuelve hacia arriba, el sello y la luz dorada del suelo se apagan"
+  ],
+  "layers": [
+   "columna: un cilindro dorado translúcido (radio 0.82 por defecto, 4.5 de alto, con la punta fundiéndose suavemente) con núcleo blanco incandescente, líneas luminosas en las paredes del tubo y vetas verticales de luz",
+   "anillos: un anillo de choque que sale disparado en los pies más 4 anillos que suben desde los pies (hasta altura 2.2–2.9, más finos y tenues al subir)",
+   "chispas y destellos: unas 24 chispas doradas suben en espiral desde el sello, 1 de cada 5 es una estrella de cuatro puntas; además 5 destellos pequeños suben y titilan alrededor de la columna",
+   "suelo: un sello dorado (anillo exterior, anillo discontinuo que gira al revés, 16 marcas, anillo central), el anillo que se expande en los pies y un charco de luz dorada"
+  ],
+  "params": {
+   "height": "altura de la columna",
+   "radius": "radio de la columna",
+   "motes": "cantidad de chispas"
+  }
+ },
+ "impact-slash": {
+  "desc": "Cuadro de impacto para un golpe final: una ráfaga de fotogramas de cómic en tinta y papel (un tajo diagonal gigante, líneas de foco, estrella y detonación invertida) que estalla en un destello ámbar y se disuelve en puntos.",
+  "timeline": [
+   "cuadros de impacto: un cuadro entero de tinta, después un tajo diagonal blanco de papel rasga la pantalla (bordes dentados, dos líneas finas que lo acompañan), se invierte a tajo de tinta sobre papel con una estrella, tajo de papel con líneas de foco y estrella grande sobre tinta, se invierte otra vez, estrella gigante con puntos de semitono, una detonación invertida (núcleo y haces de tinta sobre papel) y por último un núcleo de papel con haces sobre tinta",
+   "color: sobre fondo transparente el tajo vuelve a encenderse en ámbar, un anillo se expande, las estrellas centellean y 26 chispas salen despedidas, todo disolviéndose en puntos de semitono"
+  ],
+  "layers": [
+   "tinta y papel: toda la pantalla es binaria (tinta #0f0b16, papel #f5efe0) y se invierte cada 1–2 cuadros; los puntos de semitono y los bordes rasgados salen de ruido procedural",
+   "tajo: un trazo diagonal grueso de abajo-izquierda a arriba-derecha (más grueso en el centro, afinado en las puntas, bordes dentados) más dos líneas finas paralelas",
+   "estrellas y líneas de foco: estrellas cóncavas de cuatro puntas (sqrt(|x|)+sqrt(|y|)<1) que crecen en el centro hasta 108 px, con 90 líneas radiales de foco que se sortean en cada cuadro",
+   "detonación y color: núcleo y 12 haces; la fase de color usa la rampa ámbar (núcleo casi blanco) y se disuelve con puntos Bayer"
+  ],
+  "params": {
+   "slash": "ancho del tajo",
+   "lines": "densidad de líneas de foco",
+   "sparks": "chispas"
+  }
+ },
+ "impact-burst": {
+  "desc": "Cuadro de impacto para un golpe final: líneas de foco que convergen, una estrella de explosión en tinta y papel que crece y una detonación invertida, que estalla en un destello rojo-naranja y se disuelve en puntos.",
+  "timeline": [
+   "cuadros de impacto: líneas de foco de tinta que convergen sobre el punto central en papel, invertido a líneas de papel sobre tinta, una estrella de explosión (16 puntas, radio hasta 132) con líneas de foco sobre negro, la misma estrella invertida y más grande, un núcleo blanco con 14 haces sobre tinta y por último la detonación invertida (núcleo y haces de tinta sobre papel)",
+   "color: sobre fondo transparente una estrella rojo-naranja de 16 puntas estalla con núcleo blanco, un anillo que se expande, 26 chispas y 4 destellos, todo disolviéndose en puntos de semitono"
+  ],
+  "layers": [
+   "tinta y papel: toda la pantalla es binaria (tinta #0f0b16, papel #f5efe0) y se invierte en cada cuadro; la estrella de explosión modula su radio con |cos(8θ)| (16 puntas)",
+   "líneas de foco: 90 líneas radiales que se sortean en cada cuadro y convergen hacia el centro",
+   "detonación y color: núcleo y 14 haces; la fase de color usa la rampa rojo-naranja, el núcleo blanco se encoge primero y todo se disuelve con puntos Bayer"
+  ],
+  "params": {
+   "spikes": "puntas de la estrella",
+   "beams": "haces",
+   "sparks": "chispas"
+  }
+ },
+ "impact-cross": {
+  "desc": "Cuadro de impacto para un golpe final: una X gigante en tinta y papel con líneas de foco y detonación invertida que estalla en un destello azul astral y se disuelve en puntos.",
+  "timeline": [
+   "cuadros de impacto: un cuadro entero de tinta, después una X de papel hecha de dos tajos rasgados que se cruzan en el centro, invertida, X de papel con líneas de foco y una estrella sobre tinta, invertida con estrella más grande y puntos de semitono, X más gruesa con estrella grande sobre tinta, una detonación invertida de 8 haces sobre papel y un núcleo de papel con 8 haces sobre tinta",
+   "color: sobre fondo transparente la X vuelve a encenderse en azul astral con núcleo blanco, un anillo que se expande, destellos y 26 chispas, todo disolviéndose en puntos de semitono"
+  ],
+  "layers": [
+   "tinta y papel: toda la pantalla es binaria (tinta #0f0b16, papel #f5efe0) y se invierte en cada cuadro",
+   "tajo cruzado: dos trazos rasgados a unos ±35° que se cruzan en el centro en X, más gruesos en el medio y afinados en las puntas, cada uno con dos líneas finas paralelas",
+   "estrellas, líneas de foco y semitono: estrellas cóncavas de cuatro puntas que crecen de 52 a 98 px, 90 líneas radiales de foco y puntos de semitono en las esquinas",
+   "detonación y color: núcleo y 8 haces a lo largo de los ejes de la X; la fase de color usa la rampa azul astral y se disuelve con puntos Bayer"
+  ],
+  "params": {
+   "slash": "ancho de los tajos",
+   "lines": "densidad de líneas de foco",
+   "sparks": "chispas"
+  }
+ },
+ "impact-verdict": {
+  "desc": "Cuadro de impacto para un golpe final: la silueta de una espada gigante cae desde arriba en tinta y papel y, al impactar, estalla en una columna de luz dorada con anillo y chispas.",
+  "timeline": [
+   "cuadros de impacto: una espada gigante de papel (punta hacia abajo) cae desde arriba sobre tinta con estrías verticales de velocidad y líneas de foco, se invierte a espada de tinta sobre papel, se clava en la zona baja sobre tinta con una estrella de impacto cóncava y líneas de foco, se invierte con una estrella más grande, espada de papel con núcleo y 14 haces sobre tinta y por último la detonación invertida",
+   "color: sobre fondo transparente una columna de luz dorada sube desde el impacto, un anillo se expande, la espada queda como imagen residual dorada, 26 chispas salen hacia arriba y caen, los destellos parpadean y todo se disuelve en puntos de semitono"
+  ],
+  "layers": [
+   "silueta de espada gigante: hoja de 132 de largo, guarda de 92 de ancho, empuñadura de 38 y pomo redondo de radio 10 (unos 202 px de alto), silueta binaria",
+   "caída: la punta está en y=44 en el cuadro 0, en y=124 en el 1 y se clava en y=196 (punto de impacto) en el 2, con estrías verticales de velocidad a los costados",
+   "estrella de impacto y líneas de foco: estrella cóncava de 4 puntas en el impacto (86 a 108 px), 90 líneas de foco que salen del impacto y puntos de semitono en las esquinas",
+   "color: columna de luz (30 de ancho, sube 250 px), anillo elíptico en el piso, imagen residual de la espada (borde más brillante) y chispas que salen hacia arriba y caen por gravedad"
+  ],
+  "params": {
+   "slash": "ancho de la columna de luz",
+   "lines": "densidad de líneas de foco",
+   "sparks": "chispas"
+  }
+ },
+ "impact-eclipse": {
+  "desc": "Cuadro de impacto para un golpe final: un sol negro con corona dentada crece en tinta y papel y estalla en una corona violeta con brasas y destellos.",
+  "timeline": [
+   "cuadros de impacto: un sol negro de tinta (radio 44) sobre papel con líneas de foco y semitono en las esquinas, invertido a un sol de papel con corona (radio 58, 24 rayos dentados) sobre tinta, de vuelta a sol de tinta que crece a 82 con semitono, invertido otra vez a 104, sol de papel a 116 con 12 haces hacia afuera y la detonación invertida a 124",
+   "color: sobre fondo transparente un anillo de corona violeta se expande con rayos dentados, un destello blanco incandescente en el centro, 20 brasas se alejan despacio y 4 destellos parpadean, todo disolviéndose en puntos de semitono"
+  ],
+  "layers": [
+   "sol negro y corona: el radio del disco pasa por 44, 58, 82, 104, 116 y 124; la corona se arma con |cos(6θ)|⁴ (12 rayos largos) más |sin(6θ)|⁶ (12 rayos cortos)",
+   "líneas de foco y semitono: 90 líneas radiales de foco en los primeros cuadros; los puntos de semitono de las esquinas crecen con el sol",
+   "detonación y color: 12 haces hacia afuera; la fase de color usa la rampa violeta, el anillo de corona (radio 104→274) crece con 16 rayos dentados y las brasas se alejan con resistencia"
+  ],
+  "params": {
+   "corona": "largo de la corona",
+   "lines": "densidad de líneas de foco",
+   "embers": "brasas"
+  }
  }
 };

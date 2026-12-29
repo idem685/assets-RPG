@@ -1,0 +1,19 @@
+Cuadros de impacto (impact frames) para golpes finales - exportados del Pixel VFX Codex
+= Formato: 2D a pantalla completa, 480x270 por cuadro (16:9; 1 px de la hoja = 1 px logico, mostrar escalado entero nearest: x4 = 1920x1080), 20 fps, 16 o 17 cuadros (~0.7-0.85 s).
+= Cada PNG es una hoja de cuadros: se lee de izquierda a derecha y de arriba abajo (cols x rows del manifest).
+= Se dibujan ENCIMA de todo (ScreenGui, ImageLabel a pantalla completa con IgnoreGuiInset, ScaleType Fit o Crop) durante un golpe final; el juego sigue corriendo en camara lenta por detras.
+= Los primeros 6-8 cuadros son opacos (tinta/papel, tapan el juego a proposito: es el estrobo de cuadros de comic).
+= Desde el cuadro 7 (0.30 s) el fondo es transparente: es el estallido de color que se disuelve en puntos y deja ver el juego.
+= Elegi una variante por golpe final (o mezclalas):
+     impact-slash   Tajo Final        ambar        tajo diagonal gigante
+     impact-burst   Estallido Final   rojo-naranja lineas de foco + estrella de explosion de 16 puntas
+     impact-cross   Corte Cruzado     azul astral  X gigante de dos tajos
+     impact-verdict Veredicto         dorado       espada gigante que cae y columna de luz
+     impact-eclipse Eclipse           violeta      sol negro con corona
+= Regenerar: node tools/export-impact.mjs (en pixel-vfx-codex-1.0.0).
+
+impact-slash    impact-slash.png    Tajo Final       #ffb347  17 cuadros 8x3  0.85s  Golpe final: tajo diagonal con estrella y estallido ambar
+impact-burst    impact-burst.png    Estallido Final  #ff6a3c  14 cuadros 8x2  0.70s  Golpe final: lineas de foco, estrella gigante y estallido rojo-naranja
+impact-cross    impact-cross.png    Corte Cruzado    #6fb4ff  17 cuadros 8x3  0.85s  Golpe final: X gigante y estallido azul astral
+impact-verdict  impact-verdict.png  Veredicto        #ffcd5e  17 cuadros 8x3  0.85s  Golpe final: espada gigante en silueta bajando y estallido dorado
+impact-eclipse  impact-eclipse.png  Eclipse          #d17bff  17 cuadros 8x3  0.85s  Golpe final: sol negro con corona y estallido violeta
