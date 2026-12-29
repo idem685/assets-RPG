@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generador de Prompts — Pixel Art 16-bit</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --bg-elevated: #171a21;
+      --bg-input: #111318;
+      --border: #2a2f3a;
+      --text: #eef1f5;
+      --text-muted: #98a2b3;
+      --accent: #4ade80;
+      --accent-hover: #22c55e;
+      --accent-text: #052e16;
+      --amber: #f59e0b;
+      --chip-bg: #1e232d;
+      --chip-hover: #29303e;
+      --radius: 10px;
+      --radius-sm: 6px;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 1.5rem 1rem 3rem;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .pixel-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(74, 222, 128, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .pixel-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    header code {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      color: #d0d5dd;
+    }
+
+    /* ADN Visual Bar */
+    .dna-bar {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.95rem 1.1rem;
+    }
+
+    .dna-title {
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--amber);
+      margin-bottom: 0.6rem;
+      font-weight: 700;
+    }
+
+    .dna-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.55rem;
+    }
+
+    .dna-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      color: #d0d5dd;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.65rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    /* Mode Switcher */
+    .mode-switcher {
+      display: flex;
+      gap: 0.5rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.4rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .mode-label {
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      padding: 0 0.55rem;
+      font-weight: 700;
+    }
+
+    .mode-btn {
+      flex: 1;
+      min-width: 170px;
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 0.9rem;
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .mode-btn:hover {
+      color: var(--text);
+      background: var(--chip-hover);
+    }
+
+    .mode-btn.active {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: var(--amber);
+      color: var(--text);
+    }
+
+    .mode-btn.active[data-mode="standard"] {
+      background: rgba(74, 222, 128, 0.12);
+      border-color: var(--accent);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.5rem;
+    }
+
+    .tab-btn {
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 0.9rem;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .tab-btn span.sub {
+      font-size: 0.74rem;
+      font-weight: 400;
+      color: #6b7280;
+      font-family: var(--font-mono);
+    }
+
+    .tab-btn:hover {
+      background: var(--chip-hover);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: rgba(74, 222, 128, 0.1);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .tab-btn.active span.sub {
+      color: var(--accent);
+    }
+
+    /* Main Builder Panel */
+    .panel {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    label.field-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    label.field-label .hint {
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      padding: 0.7rem 0.85rem;
+      outline: none;
+      resize: vertical;
+      min-height: 64px;
+      transition: border-color 0.15s;
+    }
+
+    textarea:focus {
+      border-color: var(--accent);
+    }
+
+    /* Chips */
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .chips-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-right: 0.2rem;
+    }
+
+    .chip {
+      background: var(--chip-bg);
+      color: #d0d5dd;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.28rem 0.7rem;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .chip:hover {
+      background: var(--chip-hover);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    /* Global Toggles */
+    .toggles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.65rem;
+    }
+
+    .toggle-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 0.85rem;
+      cursor: pointer;
+      user-select: none;
+      font-size: 0.83rem;
+      line-height: 1.35;
+      transition: border-color 0.15s;
+    }
+
+    .toggle-card:hover {
+      border-color: #3f4756;
+    }
+
+    .toggle-card input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Output Area */
+    .output-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .output-title {
+      font-size: 0.82rem;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .char-count {
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      color: #6b7280;
+    }
+
+    .prompt-box {
+      background: #0a0c10;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      line-height: 1.65;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      min-height: 185px;
+    }
+
+    .actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .copy-btn {
+      background: var(--accent);
+      color: var(--accent-text);
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 1.4rem;
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background 0.15s, transform 0.05s;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .copy-btn:active {
+      transform: translateY(1px);
+    }
+
+    .copy-btn.copied {
+      background: #10b981;
+      color: #022c22;
+    }
+
+    .tip-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Checklist Details */
+    details.checklist {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    details.checklist summary {
+      padding: 0.95rem 1.2rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text);
+    }
+
+    details.checklist summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.checklist summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-size: 1.1rem;
+    }
+
+    details.checklist[open] summary::after {
+      content: "−";
+    }
+
+    .checklist-body {
+      padding: 1rem 1.2rem 1.2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .step-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .step-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .step-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 1.3rem;
+      }
+      .copy-btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="title-row">
+        <span class="pixel-badge"><span class="pixel-dot"></span> 16-bit RPG</span>
+        <h1>Generador de Prompts — Pixel Art 16-bit</h1>
+      </div>
+      <p>Plantillas listas para copiar y pegar manteniendo coherencia visual con <code>Base_Male_001.png</code> y el Lizardman.</p>
+    </header>
+
+    <!-- ADN Visual Bar -->
+    <section class="dna-bar" aria-label="ADN Visual y reglas fijas">
+      <div class="dna-title">ADN Visual (Reglas Fijas)</div>
+      <div class="dna-grid">
+        <div class="dna-item"><span class="swatch" style="background:#4ade80;"></span> Retro 16-bit RPG top-down 3/4</div>
+        <div class="dna-item"><span class="swatch" style="background:#3e2414;"></span> Contornos marrón sepia (sin #000000)</div>
+        <div class="dna-item"><span class="swatch" style="background:#5c3a21;"></span> Sombra ovalada marrón oscuro</div>
+        <div class="dna-item"><span class="swatch" style="background:#d99b66;"></span> Paleta cálida · 2-3 tonos</div>
+        <div class="dna-item"><span class="swatch" style="background:#00ff00;"></span> PNG transparente + chroma #00FF00</div>
+      </div>
+    </section>
+
+    <!-- Resolution / System Mode Switcher -->
+    <div class="mode-switcher" role="group" aria-label="Versión del sistema de prompts">
+      <span class="mode-label">Sistema:</span>
+      <button class="mode-btn active" type="button" data-mode="standard">Estándar (Original)</button>
+      <button class="mode-btn" type="button" data-mode="128">128×128 (4×4 · 32×32 px)</button>
+    </div>
+
+    <!-- Category Tabs -->
+    <nav class="tabs" role="tablist" aria-label="Tipos de assets">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="characters">
+        Personajes
+        <span class="sub">4x4 Walk Cycle</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="gear">
+        Armas y Armaduras
+        <span class="sub">1x4 Paper-Doll</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tilesets">
+        Tilesets
+        <span class="sub">Suelos y Terreno</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="props">
+        Props / Objetos
+        <span class="sub">6 a 9 Objetos</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="icons">
+        Íconos de Inventario
+        <span class="sub">UI / Items</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="ui">
+        UI / Menús
+        <span class="sub">9-Slice Kit</span>
+      </button>
+    </nav>
+
+    <!-- Main Builder Panel -->
+    <main class="panel">
+      <!-- Editable Concept Field -->
+      <div class="field-group">
+        <label class="field-label" for="conceptInput">
+          <span id="conceptLabelText">Raza, especie o concepto</span>
+          <span class="hint">Puedes escribir en inglés o español</span>
+        </label>
+        <textarea id="conceptInput" placeholder="Describe tu asset aquí..."></textarea>
+        <div class="chips-wrap" id="chipsContainer"></div>
+      </div>
+
+      <!-- Global Toggles -->
+      <div class="toggles-grid" role="group" aria-label="Opciones globales del prompt">
+        <label class="toggle-card" for="refCheckbox">
+          <input type="checkbox" id="refCheckbox" checked>
+          <span>Adjuntar imagen de referencia</span>
+        </label>
+        <label class="toggle-card" for="pngChromaCheckbox">
+          <input type="checkbox" id="pngChromaCheckbox" checked>
+          <span>Forzar PNG transparente + fallback chroma #00FF00</span>
+        </label>
+        <label class="toggle-card" for="negWhiteCheckbox">
+          <input type="checkbox" id="negWhiteCheckbox" checked>
+          <span>Incluir cláusula negativa contra fondo blanco y bordes</span>
+        </label>
+      </div>
+
+      <!-- Live Prompt Preview -->
+      <div class="field-group">
+        <div class="output-header">
+          <span class="output-title">Prompt listo en inglés (vista en vivo)</span>
+          <span class="char-count" id="charCount">0 caracteres</span>
+        </div>
+        <div class="prompt-box" id="promptOutput" aria-live="polite"></div>
+      </div>
+
+      <!-- Actions -->
+      <div class="actions-row">
+        <button class="copy-btn" id="copyBtn" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span id="copyBtnText">Copiar prompt</span>
+        </button>
+        <span class="tip-note" id="tabTip">Tip: Adjunta siempre Base_Male_001.png o el Lizardman al pegar este prompt.</span>
+      </div>
+    </main>
+
+    <!-- Checklist Post-Generación -->
+    <details class="checklist" open>
+      <summary>Checklist post-generación (antes de importarlo a Godot)</summary>
+      <div class="checklist-body">
+        <div class="step-card">
+          <span class="step-num">Paso 1</span>
+          <div class="step-title">Revisar grilla</div>
+          <div class="step-desc">Verifica que las filas y columnas no estén corridas y que los pies o bases coincidan en cada frame/tile.</div>
+        </div>
+        <div class="step-card">
+          <span class="step-num">Paso 2</span>
+          <div class="step-title">Eliminar fondo / chroma #00FF00</div>
+          <div class="step-desc">Si la IA devolvió fondo verde plano en lugar de alfa real, quítalo con selección de color o script antes de cortar.</div>
+        </div>
+        <div class="step-card">
+          <span class="step-num">Paso 3</span>
+          <div class="step-title">Limpiar halos</div>
+          <div class="step-desc">Borra píxeles sueltos, bordes semitransparentes o restos de luz verde/blanca alrededor del contorno sepia.</div>
+        </div>
+        <div class="step-card">
+          <span class="step-num">Paso 4</span>
+          <div class="step-title">Reescalar con Nearest Neighbor</div>
+          <div class="step-desc">Para Godot, nunca uses filtro bilineal ni bicúbico al ajustar el tamaño real (16x16, 24x24 o 32x32).</div>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <script>
+    const TAB_CONFIG = {
+      characters: {
+        label: "Raza o especie (cuerpo base sin ropa)",
+        defaultText: "a wolf-man with grey fur, pointed ears, and a bushy tail",
+        tip: "Tip: Genera solo el cuerpo base (paper-doll) sin ropa ni armas para poder equiparle armaduras encima.",
+        chips: [
+          { label: "Hombre lobo", value: "a wolf-man with grey fur, pointed ears, and a bushy tail" },
+          { label: "Goblin", value: "a small green goblin with long pointed ears and warm amber eyes" },
+          { label: "Lizardman", value: "a lizardman with green scales, a small snout, and a thick tail" },
+          { label: "Elfo", value: "a forest elf with fair skin, long pointed ears, and simple hair" },
+          { label: "Orco", value: "a sturdy orc with olive-green skin, small tusks, and broad shoulders" },
+          { label: "Esqueleto", value: "a cute chibi skeleton with ivory bones and hollow dark eye sockets" }
+        ]
+      },
+      gear: {
+        label: "Pieza de equipo, arma o armadura",
+        defaultText: "a brown leather chestplate with small shoulder straps and a brass buckle",
+        tip: "Tip: Genera 1 sola fila horizontal de 4 vistas (frente, izq, der, espalda) flotando sola sin personaje para superponerla encima.",
+        chips: [
+          { label: "Armadura de cuero", value: "a brown leather chestplate with small shoulder straps and a brass buckle" },
+          { label: "Armadura de hierro", value: "a steel plate breastplate with simple pauldrons and dark leather trim" },
+          { label: "Espada corta", value: "a classic iron short sword with a wooden grip and brass crossguard" },
+          { label: "Escudo redondo", value: "a wooden round shield reinforced with an iron rim and center boss" },
+          { label: "Arco", value: "a curved wooden hunting bow with a taut bowstring" },
+          { label: "Casco", value: "an open-faced iron knight helmet with a small cheek guard" }
+        ]
+      },
+      tilesets: {
+        label: "Bioma o lugar",
+        defaultText: "a lush forest meadow with dirt paths, grass tufts, and mossy stone ruins",
+        tip: "Tip: Ahora incluye explícitamente PNG transparente + chroma #00FF00 para evitar el fondo blanco.",
+        chips: [
+          { label: "Pradera y ruinas", value: "a lush forest meadow with dirt paths, grass tufts, and mossy stone ruins" },
+          { label: "Cueva con cristales", value: "a dark cave floor with rocky paths, small puddles, and glowing crystals" },
+          { label: "Plaza medieval", value: "a medieval village cobblestone plaza with worn brick edges and grass cracks" },
+          { label: "Desierto antiguo", value: "a warm sandy desert oasis with sandstone tiles and scattered pebbles" }
+        ]
+      },
+      props: {
+        label: "Tema o set de objetos",
+        defaultText: "forest props (pine trees, berry bushes, wooden stumps, mushrooms, mossy rocks)",
+        tip: "Tip: Pide de 6 a 9 objetos variados bien separados para recortarlos rápido en Godot.",
+        chips: [
+          { label: "Bosque", value: "forest props (pine trees, berry bushes, wooden stumps, mushrooms, mossy rocks)" },
+          { label: "Mazmorra", value: "dungeon props (wooden chests, barrels, wall torches, crates, scattered bones)" },
+          { label: "Taberna", value: "tavern furniture (wooden tables, chairs, beer mugs, hearth, hanging lantern)" },
+          { label: "Aldea", value: "village props (fences, signposts, stone well, flower pots, wooden cart)" }
+        ]
+      },
+      icons: {
+        label: "Categoría de ítems o UI",
+        defaultText: "medieval RPG weapons and shields (iron sword, wooden bow, staff, buckler, dagger)",
+        tip: "Tip: Mantiene el mismo contorno marrón sepia que los sprites para que la UI encaje.",
+        chips: [
+          { label: "Armas y escudos", value: "medieval RPG weapons and shields (iron sword, wooden bow, staff, buckler, dagger)" },
+          { label: "Pociones mágicas", value: "glowing glass magic potions in red, blue, green, and gold flasks" },
+          { label: "Comida y materiales", value: "RPG food and crafting materials (bread, cheese, herbs, ore, gems, wood)" },
+          { label: "Armaduras y anillos", value: "RPG equipment (leather boots, iron helmet, cape, gold ring, amulet)" }
+        ]
+      },
+      ui: {
+        label: "Estilo o material de la interfaz (sin texto)",
+        defaultText: "wood and parchment style (warm brown wood frames, cream parchment panels)",
+        tip: "Tip: Importa los marcos en Roblox Studio con ScaleType = Slice (9-Slice) y agrega todo el texto con TextLabel/TextButton.",
+        chips: [
+          { label: "Madera y pergamino", value: "wood and parchment style (warm brown wood frames, cream parchment panels)" },
+          { label: "Piedra y bronce", value: "carved stone and aged bronze fantasy RPG interface style" },
+          { label: "Oscuro / Mazmorra", value: "dark iron and deep slate RPG interface style with warm gold rivets" },
+          { label: "Mágico / Élfico", value: "carved pale wood and emerald trim fantasy RPG interface style" }
+        ]
+      }
+    };
+
+    const state = {
+      mode: "standard",
+      activeTab: "characters",
+      values: {
+        characters: TAB_CONFIG.characters.defaultText,
+        gear: TAB_CONFIG.gear.defaultText,
+        tilesets: TAB_CONFIG.tilesets.defaultText,
+        props: TAB_CONFIG.props.defaultText,
+        icons: TAB_CONFIG.icons.defaultText,
+        ui: TAB_CONFIG.ui.defaultText
+      },
+      useRef: true,
+      forcePngChroma: true,
+      negWhiteBorders: true
+    };
+
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const conceptLabelText = document.getElementById("conceptLabelText");
+    const conceptInput = document.getElementById("conceptInput");
+    const chipsContainer = document.getElementById("chipsContainer");
+    const refCheckbox = document.getElementById("refCheckbox");
+    const pngChromaCheckbox = document.getElementById("pngChromaCheckbox");
+    const negWhiteCheckbox = document.getElementById("negWhiteCheckbox");
+    const promptOutput = document.getElementById("promptOutput");
+    const charCount = document.getElementById("charCount");
+    const copyBtn = document.getElementById("copyBtn");
+    const copyBtnText = document.getElementById("copyBtnText");
+    const tabTip = document.getElementById("tabTip");
+
+    function getTransparencyClause() {
+      const parts = [];
+      if (state.forcePngChroma) {
+        parts.push("Output as a transparent PNG (alpha channel). If transparency is not possible, use a perfectly flat solid green chroma background (#00FF00), no gradients, no drop shadows outside the asset/tiles.");
+      }
+      if (state.negWhiteBorders) {
+        parts.push("No white background, no solid light background.");
+      }
+      return parts.join(" ");
+    }
+
+    function getNegativeClause(extraNeg) {
+      if (state.negWhiteBorders) {
+        return `No text, no labels, no borders, no grid lines, ${extraNeg}`;
+      }
+      return `No text, no labels, ${extraNeg}`;
+    }
+
+    function buildPrompt() {
+      const concept = (state.values[state.activeTab] || "").trim() || "[INSERT CONCEPT]";
+      const ref = state.useRef;
+      const transparency = getTransparencyClause();
+      const tBlock = transparency ? ` ${transparency}` : "";
+
+      if (state.mode === "128") {
+        if (state.activeTab === "characters") {
+          const intro = ref
+            ? "Use the attached sprite sheet as the exact reference for layout, grid alignment, chibi proportions, pixel density, dark brown sepia outlines (no pure black #000000), and oval dark brown ground shadows."
+            : "Create a retro 16-bit top-down RPG pixel art sprite sheet with chibi proportions, crisp square pixels, dark brown sepia outlines (no pure black #000000), and oval dark brown ground shadows.";
+          const neg = getNegativeClause("no extra characters, no cropped heads or feet, no reference poses in the corners.");
+          return `${intro} Exact canvas and sprite resolution: 128x128 px total canvas arranged as a 4x4 grid of 16 frames, where EACH individual frame is exactly 32x32 px (4 rows by 4 columns, zero padding distortion, equal cell spacing). Create a seamless 4-direction walk cycle sprite sheet of a new character BASE BODY (unclothed paper-doll mannequin): ${concept}. Keep creative freedom on its skin/fur/scales colors, head shape, ears, horns, tail, and distinctive racial features so it looks unique. IMPORTANT: Render ONLY the bare, unarmored, unclothed base body suitable for layering equipment and armor on top later — NO clothes, NO armor, NO robes, NO tunics, NO shoes, NO hats, NO weapons, NO shields, NO bags, and NO accessories. Keep the torso and limbs clean, simple, and featureless (retro RPG base mannequin / paper-doll style). Feet aligned on the exact same baseline inside each 32x32 cell, consistent headroom. Row 1: facing down (front walk cycle). Row 2: facing left (left walk cycle). Row 3: facing right (right walk cycle). Row 4: facing up (back walk cycle). Art style (identical for every character in this game): retro 16-bit top-down 3/4 RPG pixel art, crisp square pixels scaled cleanly to 32x32 per frame on a 128x128 sheet, dark brown sepia outlines (no pure black #000000), oval dark brown ground shadows, warm medium-saturation palette with 2-3 shading tones per material.${tBlock} ${neg}`;
+        }
+
+        if (state.activeTab === "gear") {
+          const intro = ref
+            ? "Use the attached 128x128 character base sprite sheet (32x32 px per frame) strictly as the scale, chibi proportion, pixel density, dark brown sepia outline (no pure black #000000), and warm color palette reference."
+            : "Create a retro 16-bit top-down RPG pixel art item sprite sheet scaled for 32x32 px character frames, with crisp square pixels, dark brown sepia outlines (no pure black #000000), and a warm medium-saturation color palette.";
+          const neg = getNegativeClause("no character, no mannequin, no hands, no cropped gear, no flat 90-degree compass rotations.");
+          return `${intro} Exact resolution: ONE single horizontal row of 4 columns (128x32 px total canvas, 4 cells of 32x32 px each), evenly spaced, identical height and baseline across all 4 views. Create an equippable RPG paper-doll item sprite sheet of ONLY this single piece of gear floating alone: ${concept}. IMPORTANT: Render NO character, NO body, NO mannequin, NO head, and NO hands holding it — only the isolated weapon, shield, staff, or armor piece itself, sized to layer cleanly over a 32x32 px chibi RPG base body. Oriented EXACTLY as it would look WHILE HELD/WORN in a ready idle stance (NOT laid flat pointing straight down/left/right/up): Column 1 (front view / character facing down): held upright or slightly angled outward/upward (~15-20 degrees), tip or top pointing up. Column 2 (left side view / character facing left): tilted forward at a 45-degree ready angle pointing up-left. Column 3 (right side view / character facing right): tilted forward at a 45-degree ready angle pointing up-right. Column 4 (back view / character facing up): held upright or slightly angled outward/upward from behind, tip or top pointing up. For armor/helmets, show front, left profile, right profile, and back views upright. Do NOT rotate the weapon sideways horizontally or upside down. Art style: retro 16-bit top-down 3/4 RPG pixel art, crisp square pixels, dark brown sepia outlines (no pure black #000000), 2-3 shading tones per material.${tBlock} ${neg}`;
+        }
+
+        if (state.activeTab === "tilesets") {
+          const intro = ref
+            ? "Match the exact pixel density (32x32 px tile scale), warm color palette, dark brown sepia outlines (no pure black #000000), and 2-3 tone shading style of the attached reference sprite."
+            : "Create a retro 16-bit pixel art RPG top-down tileset on a 128x128 px canvas (4x4 grid of 32x32 px modular tiles), with consistent pixel density, warm medium-saturation color palette, dark brown sepia outlines (no pure black #000000), and 2-3 tone shading.";
+          const neg = getNegativeClause("no characters, no cropped tiles.");
+          return `${intro} Exact resolution: 128x128 px total canvas organized as a clean 4x4 grid of seamless 32x32 px tiles. Theme/Biome: ${concept}. Include seamless modular ground tiles, path edges, corner transitions, and small surface details (grass tufts, pebbles, cracks). Flat top-down 3/4 RPG perspective, clean uniform grid spacing. Art style: retro 16-bit top-down 3/4 RPG pixel art, crisp square pixels, warm palette with 2-3 shading tones per material, no gradients.${tBlock} ${neg}`;
+        }
+
+        if (state.activeTab === "props") {
+          const intro = ref
+            ? "Match the exact pixel size (32x32 px scale), warm palette, dark brown sepia outlines (no pure black #000000), and oval dark brown ground shadows of the attached reference character sprite."
+            : "Create a retro 16-bit pixel art RPG prop sheet on a 128x128 px canvas with crisp square pixels, warm palette, dark brown sepia outlines (no pure black #000000), and oval dark brown ground shadows.";
+          const neg = getNegativeClause("no characters, no cropped objects.");
+          return `${intro} Exact resolution: 128x128 px total canvas (4x4 grid or neatly packed 32x32 px cells). Theme/Set: ${concept}. Arrange 6 to 9 distinct, varied objects evenly spaced in a clean grid with top-down 3/4 RPG perspective. Art style: retro 16-bit pixel art, crisp square pixels, warm palette with 2-3 shading tones per material.${tBlock} ${neg}`;
+        }
+
+        if (state.activeTab === "icons") {
+          const intro = ref
+            ? "Match the exact pixel art style, dark brown sepia outlines (no pure black #000000), and warm vibrant palette of the attached reference character sprite."
+            : "Create a retro 16-bit pixel art RPG icon sheet on a 128x128 px canvas with crisp square pixels, dark brown sepia outlines (no pure black #000000), and a warm vibrant color palette.";
+          const neg = getNegativeClause("no characters, no cropped icons.");
+          return `${intro} Exact resolution: 128x128 px total canvas arranged as a 4x4 grid of 16 icons (32x32 px per icon). Category: ${concept}. Arrange distinct, clearly readable items evenly spaced in a clean grid, centered inside each 32x32 cell with consistent padding and silhouette clarity. Art style: retro 16-bit pixel art, crisp square pixels, dark brown sepia outlines (no pure black #000000), warm palette with 2-3 shading tones per material.${tBlock} ${neg}`;
+        }
+
+        // ui (9-slice kit) in 128x128 mode
+        const intro = ref
+          ? "Match the exact pixel density, warm color palette, dark brown sepia outlines (no pure black #000000), and 2-3 tone shading style of the attached reference sprite."
+          : "Create a retro 16-bit pixel art RPG UI kit sheet on a 128x128 px canvas with consistent pixel density, warm medium-saturation color palette, dark brown sepia outlines (no pure black #000000), and 2-3 tone shading.";
+        const neg = getNegativeClause("no letters, no numbers, no borders around the sheet, no cropped UI elements.");
+        return `${intro} Exact resolution: 128x128 px total canvas (pixel-crisp 16-bit UI atlas). Theme/Material: ${concept}. Include neatly spaced, completely BLANK interface elements with NO TEXT inside them, ready for Roblox Studio UI assembly: 2 empty rectangular dialogue/menu frames suitable for 9-slice scaling, 3 empty button shapes (normal, highlighted, pressed states), 1 empty horizontal progress bar frame, and 6 small isolated UI icons (coin, heart, gear/settings, backpack, close X, sword). Flat front-facing 2D UI view. Art style: retro 16-bit RPG pixel art, crisp square pixels, dark brown sepia outlines (no pure black #000000), warm palette with 2-3 shading tones per material.${tBlock} ${neg}`;
+      }
+
+      if (state.activeTab === "characters") {
+        const intro = ref
+          ? "Use the attached sprite sheet as the exact reference for layout, grid alignment, chibi proportions, pixel size, dark brown sepia outlines, and oval dark brown ground shadows."
+          : "Create a retro 16-bit top-down RPG pixel art sprite sheet with chibi proportions, crisp square pixels, dark brown sepia outlines (no pure black #000000), and oval dark brown ground shadows.";
+        const refGrid = ref
+          ? "identical canvas size and aspect ratio as the reference image,"
+          : "clean balanced grid aspect ratio,";
+        const neg = getNegativeClause("no extra characters, no cropped heads or feet, no reference poses in the corners.");
+        return `${intro} Create a seamless 4-direction walk cycle sprite sheet of a new character BASE BODY (unclothed paper-doll mannequin): ${concept}. Keep creative freedom on its skin/fur/scales colors, head shape, ears, horns, tail, and distinctive racial features so it looks unique. IMPORTANT: Render ONLY the bare, unarmored, unclothed base body suitable for layering equipment and armor on top later — NO clothes, NO armor, NO robes, NO tunics, NO shoes, NO hats, NO weapons, NO shields, NO bags, and NO accessories. Keep the torso and limbs clean, simple, and featureless (retro RPG base mannequin / paper-doll style). Exact grid structure: 4 rows by 4 columns (16 frames total), equal cell spacing, ${refGrid} feet aligned on the exact same baseline inside each row, consistent headroom. Row 1: facing down (front walk cycle). Row 2: facing left (left walk cycle). Row 3: facing right (right walk cycle). Row 4: facing up (back walk cycle). Art style (identical for every character in this game): retro 16-bit top-down 3/4 RPG pixel art, crisp square pixels, dark brown sepia outlines (no pure black #000000), oval dark brown ground shadows, warm medium-saturation palette with 2-3 shading tones per material.${tBlock} ${neg}`;
+      }
+
+      if (state.activeTab === "gear") {
+        const intro = ref
+          ? "Use the attached character base sprite sheet strictly as the scale, chibi proportion, pixel density, dark brown sepia outline (no pure black #000000), and warm color palette reference."
+          : "Create a retro 16-bit top-down RPG pixel art item sprite sheet with chibi proportions, crisp square pixels, dark brown sepia outlines (no pure black #000000), and a warm medium-saturation color palette.";
+        const neg = getNegativeClause("no character, no mannequin, no hands, no cropped gear, no flat 90-degree compass rotations.");
+        return `${intro} Create an equippable RPG paper-doll item sprite sheet of ONLY this single piece of gear floating alone: ${concept}. IMPORTANT: Render NO character, NO body, NO mannequin, NO head, and NO hands holding it — only the isolated weapon, shield, staff, or armor piece itself, oriented EXACTLY as it would look WHILE HELD/WORN in a ready idle stance (NOT laid flat pointing straight down/left/right/up). Exact grid structure: ONE single horizontal row of 4 columns (1x4 layout), evenly spaced, identical height and baseline across all 4 views, matching a character holding the item in their hand: Column 1 (front view / character facing down): held upright or slightly angled outward/upward, tip or top pointing up. Column 2 (left side view / character facing left): tilted forward at a 45-degree ready angle pointing up-left. Column 3 (right side view / character facing right): tilted forward at a 45-degree ready angle pointing up-right. Column 4 (back view / character facing up): held upright or slightly angled outward/upward from behind, tip or top pointing up. For armor/helmets, show front, left profile, right profile, and back views upright. Do NOT rotate the weapon sideways horizontally or upside down. Art style: retro 16-bit top-down 3/4 RPG pixel art, crisp square pixels, dark brown sepia outlines (no pure black #000000), 2-3 shading tones per material.${tBlock} ${neg}`;
+      }
+
+      if (state.activeTab === "tilesets") {
+        const intro = ref
+          ? "Match the exact pixel density, warm color palette, dark brown sepia outlines (no pure black #000000), and 2-3 tone shading style of the attached reference character sprite."
+          : "Create a retro 16-bit pixel art RPG top-down tileset with consistent pixel density, warm medium-saturation color palette, dark brown sepia outlines (no pure black #000000), and 2-3 tone shading.";
+        const neg = getNegativeClause("no characters, no cropped tiles.");
+        return `${intro} Theme/Biome: ${concept}. Include a neat grid of seamless modular ground tiles, path edges, corner transitions, and small surface details (grass tufts, pebbles, cracks). Flat top-down 3/4 RPG perspective, clean uniform grid spacing. Art style: retro 16-bit top-down 3/4 RPG pixel art, crisp square pixels, warm palette with 2-3 shading tones per material, no gradients.${tBlock} ${neg}`;
+      }
+
+      if (state.activeTab === "icons") {
+        const intro = ref
+          ? "Match the exact pixel art style, dark brown sepia outlines (no pure black #000000), and warm vibrant palette of the attached reference character sprite."
+          : "Create a retro 16-bit pixel art RPG icon sheet with crisp square pixels, dark brown sepia outlines (no pure black #000000), and a warm vibrant color palette.";
+        const neg = getNegativeClause("no characters, no cropped icons.");
+        return `${intro} Category: ${concept}. Arrange distinct, clearly readable items evenly spaced in a clean grid, centered inside each cell with consistent padding and silhouette clarity. Art style: retro 16-bit pixel art, crisp square pixels, dark brown sepia outlines (no pure black #000000), warm palette with 2-3 shading tones per material.${tBlock} ${neg}`;
+      }
+
+      // ui (9-slice kit)
+      const intro = ref
+        ? "Match the exact pixel density, warm color palette, dark brown sepia outlines (no pure black #000000), and 2-3 tone shading style of the attached reference sprite."
+        : "Create a retro 16-bit pixel art RPG UI kit sheet with consistent pixel density, warm medium-saturation color palette, dark brown sepia outlines (no pure black #000000), and 2-3 tone shading.";
+      const neg = getNegativeClause("no letters, no numbers, no borders around the sheet, no cropped UI elements.");
+      return `${intro} Theme/Material: ${concept}. Include neatly spaced, completely BLANK interface elements with NO TEXT inside them, ready for Roblox Studio UI assembly: 2 empty rectangular dialogue/menu frames suitable for 9-slice scaling, 3 empty button shapes (normal, highlighted, pressed states), 1 empty horizontal progress bar frame, and 6 small isolated UI icons (coin, heart, gear/settings, backpack, close X, sword). Flat front-facing 2D UI view. Art style: retro 16-bit RPG pixel art, crisp square pixels, dark brown sepia outlines (no pure black #000000), warm palette with 2-3 shading tones per material.${tBlock} ${neg}`;
+    }
+
+    function renderChips() {
+      const cfg = TAB_CONFIG[state.activeTab];
+      chipsContainer.innerHTML = "";
+      const label = document.createElement("span");
+      label.className = "chips-label";
+      label.textContent = "Ejemplos rápidos:";
+      chipsContainer.appendChild(label);
+
+      cfg.chips.forEach((chip) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip";
+        btn.textContent = chip.label;
+        btn.addEventListener("click", () => {
+          state.values[state.activeTab] = chip.value;
+          conceptInput.value = chip.value;
+          updateOutput();
+        });
+        chipsContainer.appendChild(btn);
+      });
+    }
+
+    function updateOutput() {
+      const prompt = buildPrompt();
+      promptOutput.textContent = prompt;
+      charCount.textContent = `${prompt.length} caracteres`;
+    }
+
+    function switchTab(tabKey) {
+      state.activeTab = tabKey;
+      tabButtons.forEach((btn) => {
+        const isActive = btn.dataset.tab === tabKey;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-selected", String(isActive));
+      });
+      const cfg = TAB_CONFIG[tabKey];
+      conceptLabelText.textContent = cfg.label;
+      conceptInput.value = state.values[tabKey];
+      tabTip.textContent = cfg.tip;
+      renderChips();
+      updateOutput();
+    }
+
+    const modeButtons = document.querySelectorAll(".mode-btn");
+    modeButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.mode = btn.dataset.mode;
+        modeButtons.forEach((b) => b.classList.toggle("active", b === btn));
+        updateOutput();
+      });
+    });
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    conceptInput.addEventListener("input", () => {
+      state.values[state.activeTab] = conceptInput.value;
+      updateOutput();
+    });
+
+    refCheckbox.addEventListener("change", () => {
+      state.useRef = refCheckbox.checked;
+      updateOutput();
+    });
+
+    pngChromaCheckbox.addEventListener("change", () => {
+      state.forcePngChroma = pngChromaCheckbox.checked;
+      updateOutput();
+    });
+
+    negWhiteCheckbox.addEventListener("change", () => {
+      state.negWhiteBorders = negWhiteCheckbox.checked;
+      updateOutput();
+    });
+
+    let copyTimeout;
+    copyBtn.addEventListener("click", () => {
+      const text = promptOutput.textContent;
+      const onSuccess = () => {
+        clearTimeout(copyTimeout);
+        copyBtn.classList.add("copied");
+        copyBtnText.textContent = "¡Copiado!";
+        copyTimeout = setTimeout(() => {
+          copyBtn.classList.remove("copied");
+          copyBtnText.textContent = "Copiar prompt";
+        }, 1800);
+      };
+
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(onSuccess).catch(() => {
+            fallbackCopy(text, onSuccess);
+          });
+        } else {
+          fallbackCopy(text, onSuccess);
+        }
+      } catch (e) {
+        fallbackCopy(text, onSuccess);
+      }
+    });
+
+    function fallbackCopy(text, callback) {
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      temp.style.position = "fixed";
+      temp.style.left = "-9999px";
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand("copy");
+        callback();
+      } catch (err) {
+        copyBtnText.textContent = "Selecciona y copia";
+      }
+      document.body.removeChild(temp);
+    }
+
+    // Initialize
+    switchTab("characters");
+  </script>
+</body>
+</html>
